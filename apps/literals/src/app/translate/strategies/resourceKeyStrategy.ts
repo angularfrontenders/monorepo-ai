@@ -1,10 +1,10 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { ITranslateStrategy } from './iTranslateStrategy';
 import { ResourcesService, ITextResource } from '../../resources/resources.service';
 
 @Injectable()
 export class ResourceKeyStrategy implements ITranslateStrategy {
-    public constructor(private _resourcesService: ResourcesService) {}
+    private _resourcesService = inject(ResourcesService);
 
     public canApply(index: number, text: string, value: any): boolean {
         const regKey = this.getRegExp(index);

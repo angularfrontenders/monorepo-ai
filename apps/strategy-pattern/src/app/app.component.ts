@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 
 import { ContextService } from './pattern/context.service';
 import { IConfiguration } from './pattern/iConfiguration';
@@ -16,14 +16,14 @@ interface IClimateZone {
     standalone: false
 })
 export class AppComponent implements OnInit {
+    private _contextService = inject(ContextService);
+
     title = 'Strategy pattern';
     configuration: IConfiguration = {
         humidity: 0,
         zone: ClimateZone.Dry
     };
     zones = Array<IClimateZone>();
-
-    public constructor(private _contextService: ContextService) {}
 
     ngOnInit(): void {
         this.zones = Array<IClimateZone>();

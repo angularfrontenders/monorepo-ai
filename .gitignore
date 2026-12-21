@@ -1,6 +1,7 @@
 node_modules
 dist
 .angular
+migrations.json
 
 .nx/cache
 .nx/workspace-data

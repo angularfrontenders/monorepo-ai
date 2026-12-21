@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 
 import { PersonModelService } from './pattern/services/personModel.service';
 import { IPerson } from './pattern/entities/iPerson';
@@ -10,7 +10,7 @@ import { IPerson } from './pattern/entities/iPerson';
     standalone: false
 })
 export class AppComponent implements OnInit {
-    public constructor(private _personModelService: PersonModelService) {}
+    private _personModelService = inject(PersonModelService);
 
     title = 'Memento pattern';
 

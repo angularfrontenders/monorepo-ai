@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { IModel } from './model/iModel';
 import { ComparerService } from './comparer/comparer.service';
 @Component({
@@ -8,14 +8,14 @@ import { ComparerService } from './comparer/comparer.service';
     standalone: false
 })
 export class AppComponent implements OnInit {
+    private _comparerService = inject(ComparerService);
+
     title = 'Compare objects';
     objectA: IModel;
     objectB: IModel;
     objectC: IModel;
     resultEqualsAB: boolean;
     resultEqualsAC: boolean;
-
-    constructor(private _comparerService: ComparerService) {}
 
     ngOnInit(): void {
         this.objectA = {

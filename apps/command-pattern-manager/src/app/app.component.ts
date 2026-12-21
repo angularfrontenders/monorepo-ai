@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 
 // Services
 import { ModelService } from './pattern/invoice/services/model.service';
@@ -15,14 +15,14 @@ import { ICommandService } from './pattern/iCommandService';
     standalone: false
 })
 export class AppComponent {
+    private _modelService = inject(ModelService);
+    private _invoiceInvokerService = inject(InvoiceInvokerService);
+
     title = 'Command pattern with manager and specific invoker';
 
     public invoice: IInvoice;
 
-    public constructor(
-        private _modelService: ModelService,
-        private _invoiceInvokerService: InvoiceInvokerService
-    ) {
+    public constructor() {
         this.invoice = this._modelService.create();
     }
 

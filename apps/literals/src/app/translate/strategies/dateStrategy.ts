@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { ITranslateStrategy } from './iTranslateStrategy';
 import { DatePipe } from '@angular/common';
 
@@ -10,7 +10,7 @@ interface IDateParameters {
 
 @Injectable()
 export class DateStrategy implements ITranslateStrategy {
-    public constructor(private _datePipe: DatePipe) {}
+    private _datePipe = inject(DatePipe);
 
     public canApply(index: number, text: string, value: any): boolean {
         const regDate = this.getRegExp(index);

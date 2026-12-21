@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 
 import { ICommandManagerService } from '../../iCommandManagerService';
 import { ICommandService } from '../../iCommandService';
@@ -13,10 +13,10 @@ import { ModifyTotalAmountCommandService } from '../commands/modify-total-amount
 export class CommandManagerService implements ICommandManagerService {
     private _commands: Array<ICommandService> = [];
 
-    public constructor(
-        _createHeaderCommandService: CreateHeaderCommandService,
-        _modifyTotalAmountCommandService: ModifyTotalAmountCommandService
-    ) {
+    public constructor() {
+        const _createHeaderCommandService = inject(CreateHeaderCommandService);
+        const _modifyTotalAmountCommandService = inject(ModifyTotalAmountCommandService);
+
         this._commands = [_createHeaderCommandService, _modifyTotalAmountCommandService];
     }
 

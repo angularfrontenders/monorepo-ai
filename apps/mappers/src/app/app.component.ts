@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { Observable, of, from } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -13,14 +13,14 @@ import { IEntity } from './mapper/iEntity';
     standalone: false
 })
 export class AppComponent implements OnInit {
+    private _entityMapperService = inject(EntityMapperService);
+
     title = 'mappers';
     readEntities: Array<IReadEntity>;
     entity: IEntity;
     entities: Array<IEntity>;
     entitiesOf$: Observable<Array<IEntity>>;
     entitiesFrom: Array<IEntity> = [];
-
-    public constructor(private _entityMapperService: EntityMapperService) {}
 
     ngOnInit(): void {
         // Map entity

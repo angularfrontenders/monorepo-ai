@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 import { IModifyTotalAmountCommand } from './iModifyTotalAmountCommand';
@@ -15,9 +15,9 @@ const httpOptions = {
     providedIn: 'root'
 })
 export class ModifyTotalAmountCommandDataService {
-    private readonly url: string = 'http://localhost/invoice/modifyTotalAmount';
+    private _httpClient = inject(HttpClient);
 
-    public constructor(private _httpClient: HttpClient) {}
+    private readonly url: string = 'http://localhost/invoice/modifyTotalAmount';
 
     public send(command: IModifyTotalAmountCommand): Promise<IResultCommand> {
         return this._httpClient.post<IResultCommand>(this.url, command, httpOptions).toPromise();

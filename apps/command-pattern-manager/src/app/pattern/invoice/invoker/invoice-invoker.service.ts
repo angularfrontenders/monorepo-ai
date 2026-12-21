@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 
 import { IInvoiceInvokerService } from './iInvoiceInvokerService';
 import { ICommandService } from '../../iCommandService';
@@ -10,9 +10,7 @@ import { CommandManagerService } from '../command-manager/command-manager.servic
     providedIn: 'root'
 })
 export class InvoiceInvokerService extends InvokerService implements IInvoiceInvokerService {
-    public constructor(private _commandManagerService: CommandManagerService) {
-        super();
-    }
+    private _commandManagerService = inject(CommandManagerService);
 
     public async invokeInvoiceCommand(commandName: CommandName): Promise<void> {
         const command: ICommandService | undefined = this._commandManagerService.getCommand(commandName);
