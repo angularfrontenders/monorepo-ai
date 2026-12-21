@@ -17,9 +17,7 @@
           "apps/builder-pattern/src/favicon.ico",
           "apps/builder-pattern/src/assets"
         ],
-        "styles": [
-          "apps/builder-pattern/src/styles.css"
-        ],
+        "styles": ["apps/builder-pattern/src/styles.css"],
         "scripts": []
       },
       "configurations": {
@@ -88,9 +86,7 @@
         "polyfills": "apps/builder-pattern/src/polyfills.ts",
         "styles": [],
         "scripts": [],
-        "assets": [
-          "apps/builder-pattern/src/assets"
-        ]
+        "assets": ["apps/builder-pattern/src/assets"]
       }
     }
   }

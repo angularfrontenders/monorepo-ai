@@ -13,13 +13,8 @@
         "main": "apps/literals/src/main.ts",
         "polyfills": "apps/literals/src/polyfills.ts",
         "tsConfig": "apps/literals/tsconfig.app.json",
-        "assets": [
-          "apps/literals/src/favicon.ico",
-          "apps/literals/src/assets"
-        ],
-        "styles": [
-          "apps/literals/src/styles.css"
-        ],
+        "assets": ["apps/literals/src/favicon.ico", "apps/literals/src/assets"],
+        "styles": ["apps/literals/src/styles.css"],
         "scripts": []
       },
       "configurations": {
@@ -83,9 +78,7 @@
         "polyfills": "apps/literals/src/polyfills.ts",
         "tsConfig": "apps/literals/tsconfig.spec.json",
         "karmaConfig": "apps/literals/karma.conf.js",
-        "styles": [
-          "apps/literals/src/styles.css"
-        ],
+        "styles": ["apps/literals/src/styles.css"],
         "scripts": [],
         "assets": []
       }
@@ -93,10 +86,7 @@
     "lint": {
       "executor": "@angular-eslint/builder:lint",
       "options": {
-        "lintFilePatterns": [
-          "apps/literals/**/*.ts",
-          "apps/literals/**/*.html"
-        ]
+        "lintFilePatterns": ["apps/literals/**/*.ts", "apps/literals/**/*.html"]
       }
     }
   }

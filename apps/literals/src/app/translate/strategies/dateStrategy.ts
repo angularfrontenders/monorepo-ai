@@ -45,7 +45,7 @@ export class DateStrategy implements ITranslateStrategy {
             return dateParameters;
         }
         //eslint-disable-next-line
-    const parameters: string = parametersExp.groups.parameters.replace(/[\[\]']+/g, '');
+        const parameters: string = parametersExp.groups.parameters.replace(/[\[\]']+/g, '');
 
         // Get format
         const regFormatExp: RegExpExecArray = /f(ormat)?:(?<format>([^;])*)/.exec(parameters);

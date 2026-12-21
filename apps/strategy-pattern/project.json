@@ -17,9 +17,7 @@
           "apps/strategy-pattern/src/favicon.ico",
           "apps/strategy-pattern/src/assets"
         ],
-        "styles": [
-          "apps/strategy-pattern/src/styles.css"
-        ],
+        "styles": ["apps/strategy-pattern/src/styles.css"],
         "scripts": []
       },
       "configurations": {

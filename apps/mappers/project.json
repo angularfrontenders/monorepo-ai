@@ -13,13 +13,8 @@
         "main": "apps/mappers/src/main.ts",
         "polyfills": "apps/mappers/src/polyfills.ts",
         "tsConfig": "apps/mappers/tsconfig.app.json",
-        "assets": [
-          "apps/mappers/src/favicon.ico",
-          "apps/mappers/src/assets"
-        ],
-        "styles": [
-          "apps/mappers/src/styles.css"
-        ],
+        "assets": ["apps/mappers/src/favicon.ico", "apps/mappers/src/assets"],
+        "styles": ["apps/mappers/src/styles.css"],
         "scripts": []
       },
       "configurations": {

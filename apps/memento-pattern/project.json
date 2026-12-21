@@ -17,9 +17,7 @@
           "apps/memento-pattern/src/favicon.ico",
           "apps/memento-pattern/src/assets"
         ],
-        "styles": [
-          "apps/memento-pattern/src/styles.css"
-        ],
+        "styles": ["apps/memento-pattern/src/styles.css"],
         "scripts": []
       },
       "configurations": {

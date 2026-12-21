@@ -17,9 +17,7 @@
           "apps/compare-objects/src/favicon.ico",
           "apps/compare-objects/src/assets"
         ],
-        "styles": [
-          "apps/compare-objects/src/styles.css"
-        ],
+        "styles": ["apps/compare-objects/src/styles.css"],
         "scripts": []
       },
       "configurations": {
@@ -88,9 +86,7 @@
         "polyfills": "apps/compare-objects/src/polyfills.ts",
         "styles": [],
         "scripts": [],
-        "assets": [
-          "apps/compare-objects/src/assets"
-        ]
+        "assets": ["apps/compare-objects/src/assets"]
       }
     }
   }

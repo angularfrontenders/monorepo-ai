@@ -17,9 +17,7 @@
           "apps/identifiers/src/favicon.ico",
           "apps/identifiers/src/assets"
         ],
-        "styles": [
-          "apps/identifiers/src/styles.css"
-        ],
+        "styles": ["apps/identifiers/src/styles.css"],
         "scripts": []
       },
       "configurations": {

@@ -17,9 +17,7 @@
           "apps/command-pattern/src/favicon.ico",
           "apps/command-pattern/src/assets"
         ],
-        "styles": [
-          "apps/command-pattern/src/styles.css"
-        ],
+        "styles": ["apps/command-pattern/src/styles.css"],
         "scripts": []
       },
       "configurations": {

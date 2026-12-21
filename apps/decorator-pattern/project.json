@@ -17,9 +17,7 @@
           "apps/decorator-pattern/src/favicon.ico",
           "apps/decorator-pattern/src/assets"
         ],
-        "styles": [
-          "apps/decorator-pattern/src/styles.css"
-        ],
+        "styles": ["apps/decorator-pattern/src/styles.css"],
         "scripts": []
       },
       "configurations": {
@@ -88,9 +86,7 @@
         "polyfills": "apps/decorator-pattern/src/polyfills.ts",
         "styles": [],
         "scripts": [],
-        "assets": [
-          "apps/decorator-pattern/src/assets"
-        ]
+        "assets": ["apps/decorator-pattern/src/assets"]
       }
     }
   }

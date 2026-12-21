@@ -17,9 +17,7 @@
           "apps/command-pattern-manager/src/favicon.ico",
           "apps/command-pattern-manager/src/assets"
         ],
-        "styles": [
-          "apps/command-pattern-manager/src/styles.css"
-        ],
+        "styles": ["apps/command-pattern-manager/src/styles.css"],
         "scripts": []
       },
       "configurations": {
