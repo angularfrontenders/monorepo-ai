@@ -11,7 +11,6 @@ export type buttonType = 'primary' | 'secondary';
  */
 @Component({
     selector: 'af-text-button',
-    standalone: true,
     imports: [CommonModule],
     templateUrl: './text-button.component.html',
     styleUrl: './text-button.component.scss',

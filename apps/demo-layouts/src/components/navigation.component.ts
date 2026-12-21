@@ -4,7 +4,6 @@ import { RouterModule } from '@angular/router';
 
 @Component({
     selector: 'af-navigation',
-    standalone: true,
     imports: [CommonModule, RouterModule],
     templateUrl: './navigation.component.html',
     styleUrl: './navigation.component.css'

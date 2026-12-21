@@ -4,7 +4,8 @@ import * as strategies from './strategies/index';
 import { ResourcesService, ITextResource } from '../resources/resources.service';
 
 @Pipe({
-    name: 'translate'
+    name: 'translate',
+    standalone: false
 })
 export class TranslatePipe implements PipeTransform {
     private _strategies: Array<strategies.ITranslateStrategy> = [];

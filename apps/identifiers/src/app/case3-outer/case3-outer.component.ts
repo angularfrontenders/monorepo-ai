@@ -3,7 +3,8 @@ import { Component, Input } from '@angular/core';
 @Component({
     selector: 'app-case3-outer',
     templateUrl: './case3-outer.component.html',
-    styleUrls: ['./case3-outer.component.css']
+    styleUrls: ['./case3-outer.component.css'],
+    standalone: false
 })
 export class Case3OuterComponent {
     @Input() public id = '';

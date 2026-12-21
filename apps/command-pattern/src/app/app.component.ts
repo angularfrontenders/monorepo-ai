@@ -11,7 +11,8 @@ import { IInvoice } from './pattern/iInvoice';
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
-    styleUrls: ['./app.component.css']
+    styleUrls: ['./app.component.css'],
+    standalone: false
 })
 export class AppComponent {
     title = 'Command pattern';
