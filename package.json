@@ -13,7 +13,7 @@
     "test:all": "npx nx run-many --target test --parallel --all --exclude=command-pattern-manager",
     "lint:all": "npx nx run-many --target lint --parallel --all",
     "storybook": "npx nx run storybook-host:storybook",
-    "prepare": "husky"
+    "prepare": "lefthook install"
   },
   "keywords": [
     "monorepo",
@@ -93,7 +93,6 @@
     "eslint-plugin-prefer-arrow": "latest",
     "eslint-plugin-prettier": "^5.2.1",
     "eslint-plugin-storybook": "^0.10.1",
-    "husky": "^9.1.4",
     "jasmine-core": "~5.4.0",
     "jasmine-spec-reporter": "~7.0.0",
     "jsonc-eslint-parser": "^2.1.0",
@@ -103,7 +102,7 @@
     "karma-coverage-istanbul-reporter": "~3.0.2",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "2.1.0",
-    "lint-staged": "^15.2.9",
+    "lefthook": "^2.3.3",
     "ng-packagr": "18.2.1",
     "nx": "20.0.7",
     "postcss": "^8.4.5",

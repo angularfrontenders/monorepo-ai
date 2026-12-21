@@ -1,0 +1,27 @@
+pre-commit:
+  parallel: false
+  jobs:
+    - name: format
+      glob: "{apps,libs}/**/*.{ts,json,md,html,css,scss}"
+      stage_fixed: true
+      run: npx --no nx format:write --uncommitted --libs-and-apps
+    - name: lint
+      glob: "{apps,libs}/**/*.{ts,html}"
+      stage_fixed: true
+      run: npx --no nx affected --target lint --uncommitted --fix true
+
+pre-push:
+  jobs:
+    - name: test
+      glob: "{apps,libs}/**/*.{ts,html,css,scss}"
+      run: npx --no nx affected --target test --uncommitted
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: npx --no -- commitlint --edit {1}
+
+prepare-commit-msg:
+  jobs:
+    - name: devmoji
+      run: npx --no -- devmoji --edit
