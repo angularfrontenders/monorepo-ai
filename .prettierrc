@@ -20,7 +20,8 @@
       "options": {
         "tabWidth": 4,
         "singleQuote": false,
-        "bracketSameLine": true
+        "bracketSameLine": true,
+        "parser": "angular"
       }
     },
     {
