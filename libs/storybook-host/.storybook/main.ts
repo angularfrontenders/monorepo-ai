@@ -8,7 +8,6 @@ const config: StorybookConfig = {
         options: {}
     },
     docs: {
-        autodocs: 'tag',
         defaultName: 'Documentación'
     },
     staticDirs: [
