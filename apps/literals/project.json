@@ -85,10 +85,7 @@
       }
     },
     "lint": {
-      "executor": "@angular-eslint/builder:lint",
-      "options": {
-        "lintFilePatterns": ["apps/literals/**/*.ts", "apps/literals/**/*.html"]
-      }
+      "executor": "@nx/eslint:lint"
     }
   }
 }

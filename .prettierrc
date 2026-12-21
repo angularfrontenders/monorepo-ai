@@ -12,7 +12,8 @@
         "tabWidth": 4,
         "arrowParens": "always",
         "printWidth": 140,
-        "quoteProps": "preserve"
+        "quoteProps": "preserve",
+        "trailingComma": "none"
       }
     },
     {

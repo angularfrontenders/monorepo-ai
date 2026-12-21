@@ -2,9 +2,9 @@
   "name": "@af/buttons",
   "version": "0.0.1",
   "peerDependencies": {
-    "@angular/core": "20.3.9",
+    "@angular/core": "21.2.9",
     "@af/utils": "^0.0.1",
-    "@angular/common": "20.3.9"
+    "@angular/common": "21.2.9"
   },
   "sideEffects": false
 }
