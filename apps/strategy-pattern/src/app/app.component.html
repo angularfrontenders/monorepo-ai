@@ -5,12 +5,11 @@
 </div>
 Climate zone:
 <select [(ngModel)]="configuration.zone">
-    <option
-        *ngFor="let x of zones"
-        [value]="x.id"
-        [selected]="configuration.zone === x.id">
-        {{ x.name }}
-    </option>
+    @for (x of zones; track x) {
+        <option [value]="x.id" [selected]="configuration.zone === x.id">
+            {{ x.name }}
+        </option>
+    }
 </select>
 <br />
 Humidity [0-1]:

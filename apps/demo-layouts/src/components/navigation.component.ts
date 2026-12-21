@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { RouterModule } from '@angular/router';
 
 @Component({
     selector: 'af-navigation',
-    imports: [CommonModule, RouterModule],
+    imports: [RouterModule],
     templateUrl: './navigation.component.html',
     styleUrl: './navigation.component.css'
 })

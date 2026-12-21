@@ -1,9 +1,8 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'af-footer',
-    imports: [CommonModule],
+    imports: [],
     templateUrl: './footer.component.html',
     styleUrl: './footer.component.css'
 })

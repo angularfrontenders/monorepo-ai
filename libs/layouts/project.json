@@ -10,15 +10,14 @@
       "executor": "@nx/angular:package",
       "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
       "options": {
-        "project": "libs/layouts/ng-package.json"
+        "project": "libs/layouts/ng-package.json",
+        "tsConfig": "libs/layouts/tsconfig.lib.json"
       },
       "configurations": {
         "production": {
           "tsConfig": "libs/layouts/tsconfig.lib.prod.json"
         },
-        "development": {
-          "tsConfig": "libs/layouts/tsconfig.lib.json"
-        }
+        "development": {}
       },
       "defaultConfiguration": "production"
     },
