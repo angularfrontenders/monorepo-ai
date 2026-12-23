@@ -2,6 +2,7 @@ import { FlatCompat } from '@eslint/eslintrc';
 import { dirname } from 'path';
 import { fileURLToPath } from 'url';
 import js from '@eslint/js';
+import angularEslintPlugin from '@angular-eslint/eslint-plugin';
 import nx from '@nx/eslint-plugin';
 
 const compat = new FlatCompat({
@@ -38,6 +39,10 @@ export default [
     .map((config) => ({
       ...config,
       files: ['**/*.ts', '**/*.tsx'],
+      plugins: {
+        ...config.plugins,
+        '@angular-eslint': angularEslintPlugin
+      },
       rules: {
         ...config.rules,
         'no-extra-semi': 'off',
