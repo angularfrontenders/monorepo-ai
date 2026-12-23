@@ -74,7 +74,11 @@
         "buildTarget": "demo-layouts:build",
         "staticFilePath": "dist/apps/demo-layouts/browser",
         "spa": true
-      }
+      },
+      "readyWhen": {
+        "signal": true
+      },
+      "dependsOn": ["build"]
     }
   }
 }
