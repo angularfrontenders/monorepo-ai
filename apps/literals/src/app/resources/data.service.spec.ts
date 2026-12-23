@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { DataService } from './data.service';
 
 describe('DataService', () => {
@@ -8,7 +8,7 @@ describe('DataService', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({
             imports: [],
-            providers: [DataService, provideHttpClient(withInterceptorsFromDi())]
+            providers: [DataService, provideHttpClient(withXhr(), withInterceptorsFromDi())]
         });
         service = TestBed.inject(DataService);
     });

@@ -18,7 +18,11 @@ export class Queue {
     private next(): void {
         this._locked = true;
         const finished = () => {
-            this._queue.length > 0 ? this.next() : (this._locked = false);
+            if (this._queue.length > 0) {
+                this.next();
+            } else {
+                this._locked = false;
+            }
         };
         const command: ICommand | undefined = this._queue.shift();
         if (!command) {

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 
 import { PersonModelService } from './pattern/services/personModel.service';
 import { IPerson } from './pattern/entities/iPerson';
@@ -7,6 +7,7 @@ import { IPerson } from './pattern/entities/iPerson';
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AppComponent implements OnInit {

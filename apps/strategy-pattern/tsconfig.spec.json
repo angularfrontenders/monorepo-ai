@@ -14,5 +14,13 @@
     "**/*.test.ts",
     "**/*.d.ts",
     "src/app/pattern/iConfiguration.ts"
-  ]
+  ],
+  "angularCompilerOptions": {
+    "extendedDiagnostics": {
+      "checks": {
+        "nullishCoalescingNotNullable": "suppress",
+        "optionalChainNotNullable": "suppress"
+      }
+    }
+  }
 }

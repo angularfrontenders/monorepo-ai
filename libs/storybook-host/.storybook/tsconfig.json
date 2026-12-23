@@ -3,7 +3,8 @@
   "compilerOptions": {
     "emitDecoratorMetadata": true,
     "resolveJsonModule": true,
-    "allowSyntheticDefaultImports": true
+    "allowSyntheticDefaultImports": true,
+    "ignoreDeprecations": "6.0"
   },
   "exclude": ["../**/*.spec.ts"],
   "include": ["../../../libs/**/*.stories.ts", "*.ts", "themes/af-theme.ts"]

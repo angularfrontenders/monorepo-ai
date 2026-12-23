@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { SubscriberTemplate } from './pattern/subscriberTemplate';
 import { VipSubscriber } from './pattern/subscribers/VipSubscriber';
 import { LaundryComplement } from './pattern/complements/laundryComplement';
@@ -8,11 +8,12 @@ import { BigTowelComplement } from './pattern/complements/bigTowelComplement';
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AppComponent implements OnInit {
     public title = 'Decorator pattern';
-    public subscriber: SubscriberTemplate;
+    public subscriber!: SubscriberTemplate;
 
     public ngOnInit(): void {
         this.subscriber = new VipSubscriber(200);

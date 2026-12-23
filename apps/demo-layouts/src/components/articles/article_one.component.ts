@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { ArticleLayoutComponent } from '@af/layouts';
 
@@ -6,6 +6,7 @@ import { ArticleLayoutComponent } from '@af/layouts';
     selector: 'af-article-one',
     imports: [ArticleLayoutComponent],
     templateUrl: './article_one.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './article_one.component.css'
 })
 export class ArticleOneComponent {}
