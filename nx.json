@@ -115,9 +115,6 @@
   "migrate": {
     "agentic": true
   },
-  "affected": {
-    "legacy": true
-  },
   "plugins": [
     {
       "plugin": "@nx/eslint/plugin",
