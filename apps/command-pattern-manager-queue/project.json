@@ -67,6 +67,9 @@
         "development": {
           "buildTarget": "command-pattern-manager-queue:build:development"
         }
+      },
+      "readyWhen": {
+        "signal": true
       }
     },
     "extract-i18n": {
