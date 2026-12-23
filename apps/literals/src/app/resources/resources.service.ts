@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 
 import { DataService } from './data.service';
 
@@ -10,9 +10,9 @@ export interface ITextResource {
 
 @Injectable()
 export class ResourcesService {
-    private _dictionary: Array<ITextResource> = [];
+    private _dataService = inject(DataService);
 
-    public constructor(private _dataService: DataService) {}
+    private _dictionary: Array<ITextResource> = [];
 
     public load() {
         this._dictionary = [];

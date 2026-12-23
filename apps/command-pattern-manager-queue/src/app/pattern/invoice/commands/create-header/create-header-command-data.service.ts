@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 import { ICreateHeaderCommand } from './iCreateHeaderCommand';
@@ -15,9 +15,9 @@ const httpOptions = {
     providedIn: 'root'
 })
 export class CreateHeaderCommandDataService {
-    private readonly _baseUrl: string = 'http://localhost:3000/invoices';
+    private _httpClient = inject(HttpClient);
 
-    public constructor(private _httpClient: HttpClient) {}
+    private readonly _baseUrl: string = 'http://localhost:3000/invoices';
 
     public send(command: ICreateHeaderCommand): Promise<IResultCommand> {
         return this._httpClient.post<IResultCommand>(this._baseUrl, command, httpOptions).toPromise();

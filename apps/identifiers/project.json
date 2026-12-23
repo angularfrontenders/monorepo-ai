@@ -7,6 +7,7 @@
   "targets": {
     "build": {
       "executor": "@angular-devkit/build-angular:browser",
+      "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/identifiers",
         "index": "apps/identifiers/src/index.html",
@@ -17,9 +18,7 @@
           "apps/identifiers/src/favicon.ico",
           "apps/identifiers/src/assets"
         ],
-        "styles": [
-          "apps/identifiers/src/styles.css"
-        ],
+        "styles": ["apps/identifiers/src/styles.css"],
         "scripts": []
       },
       "configurations": {
@@ -52,11 +51,12 @@
           "sourceMap": true,
           "namedChunks": true
         }
-      },
-      "defaultConfiguration": "production"
+      }
     },
     "serve": {
       "executor": "@angular-devkit/build-angular:dev-server",
+      "defaultConfiguration": "development",
+      "continuous": true,
       "options": {
         "buildTarget": "identifiers:build:production"
       },
@@ -68,16 +68,15 @@
           "buildTarget": "identifiers:build:development"
         }
       },
-      "defaultConfiguration": "development"
+      "readyWhen": {
+        "signal": true
+      }
     },
     "extract-i18n": {
       "executor": "@angular-devkit/build-angular:extract-i18n",
       "options": {
         "buildTarget": "identifiers:build"
       }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint"
     },
     "test": {
       "executor": "@angular-devkit/build-angular:karma",

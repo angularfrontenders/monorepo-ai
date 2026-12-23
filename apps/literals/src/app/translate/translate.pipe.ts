@@ -1,22 +1,23 @@
-import { Pipe, PipeTransform } from '@angular/core';
+import { Pipe, PipeTransform, inject } from '@angular/core';
 import * as strategies from './strategies/index';
 
 import { ResourcesService, ITextResource } from '../resources/resources.service';
 
 @Pipe({
-    name: 'translate'
+    name: 'translate',
+    standalone: false
 })
 export class TranslatePipe implements PipeTransform {
+    private _resourcesService = inject(ResourcesService);
+    private _stringStrategy = inject(strategies.StringStrategy);
+    private _resourceKeyStrategy = inject(strategies.ResourceKeyStrategy);
+    private _dateStrategy = inject(strategies.DateStrategy);
+    private _currencyStrategy = inject(strategies.CurrencyStrategy);
+    private _numberStrategy = inject(strategies.NumberStrategy);
+
     private _strategies: Array<strategies.ITranslateStrategy> = [];
 
-    public constructor(
-        private _resourcesService: ResourcesService,
-        private _stringStrategy: strategies.StringStrategy,
-        private _resourceKeyStrategy: strategies.ResourceKeyStrategy,
-        private _dateStrategy: strategies.DateStrategy,
-        private _currencyStrategy: strategies.CurrencyStrategy,
-        private _numberStrategy: strategies.NumberStrategy
-    ) {
+    public constructor() {
         this._strategies = [
             this._stringStrategy,
             this._resourceKeyStrategy,

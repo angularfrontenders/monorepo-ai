@@ -7,19 +7,15 @@
   "targets": {
     "build": {
       "executor": "@angular-devkit/build-angular:browser",
+      "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/literals",
         "index": "apps/literals/src/index.html",
         "main": "apps/literals/src/main.ts",
         "polyfills": "apps/literals/src/polyfills.ts",
         "tsConfig": "apps/literals/tsconfig.app.json",
-        "assets": [
-          "apps/literals/src/favicon.ico",
-          "apps/literals/src/assets"
-        ],
-        "styles": [
-          "apps/literals/src/styles.css"
-        ],
+        "assets": ["apps/literals/src/favicon.ico", "apps/literals/src/assets"],
+        "styles": ["apps/literals/src/styles.css"],
         "scripts": []
       },
       "configurations": {
@@ -52,11 +48,12 @@
           "sourceMap": true,
           "namedChunks": true
         }
-      },
-      "defaultConfiguration": "production"
+      }
     },
     "serve": {
       "executor": "@angular-devkit/build-angular:dev-server",
+      "defaultConfiguration": "development",
+      "continuous": true,
       "options": {
         "buildTarget": "literals:build:production"
       },
@@ -68,7 +65,9 @@
           "buildTarget": "literals:build:development"
         }
       },
-      "defaultConfiguration": "development"
+      "readyWhen": {
+        "signal": true
+      }
     },
     "extract-i18n": {
       "executor": "@angular-devkit/build-angular:extract-i18n",
@@ -83,20 +82,9 @@
         "polyfills": "apps/literals/src/polyfills.ts",
         "tsConfig": "apps/literals/tsconfig.spec.json",
         "karmaConfig": "apps/literals/karma.conf.js",
-        "styles": [
-          "apps/literals/src/styles.css"
-        ],
+        "styles": ["apps/literals/src/styles.css"],
         "scripts": [],
         "assets": []
-      }
-    },
-    "lint": {
-      "executor": "@angular-eslint/builder:lint",
-      "options": {
-        "lintFilePatterns": [
-          "apps/literals/**/*.ts",
-          "apps/literals/**/*.html"
-        ]
       }
     }
   }

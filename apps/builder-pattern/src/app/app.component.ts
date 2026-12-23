@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { InvoiceBuilder } from './pattern/invoiceBuilder';
 import { IInvoice } from './pattern/iInvoice';
@@ -6,7 +6,9 @@ import { IInvoice } from './pattern/iInvoice';
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
-    styleUrls: ['./app.component.css']
+    styleUrls: ['./app.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AppComponent implements OnInit {
     public title = 'Builder pattern';

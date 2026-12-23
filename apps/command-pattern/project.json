@@ -7,6 +7,7 @@
   "targets": {
     "build": {
       "executor": "@angular-devkit/build-angular:browser",
+      "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/command-pattern",
         "index": "apps/command-pattern/src/index.html",
@@ -17,9 +18,7 @@
           "apps/command-pattern/src/favicon.ico",
           "apps/command-pattern/src/assets"
         ],
-        "styles": [
-          "apps/command-pattern/src/styles.css"
-        ],
+        "styles": ["apps/command-pattern/src/styles.css"],
         "scripts": []
       },
       "configurations": {
@@ -52,11 +51,12 @@
           "sourceMap": true,
           "namedChunks": true
         }
-      },
-      "defaultConfiguration": "production"
+      }
     },
     "serve": {
       "executor": "@angular-devkit/build-angular:dev-server",
+      "defaultConfiguration": "development",
+      "continuous": true,
       "options": {
         "buildTarget": "command-pattern:build:production"
       },
@@ -68,16 +68,15 @@
           "buildTarget": "command-pattern:build:development"
         }
       },
-      "defaultConfiguration": "development"
+      "readyWhen": {
+        "signal": true
+      }
     },
     "extract-i18n": {
       "executor": "@angular-devkit/build-angular:extract-i18n",
       "options": {
         "buildTarget": "command-pattern:build"
       }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint"
     },
     "test": {
       "executor": "@angular-devkit/build-angular:karma",

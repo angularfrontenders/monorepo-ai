@@ -7,6 +7,7 @@
   "targets": {
     "build": {
       "executor": "@angular-devkit/build-angular:browser",
+      "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/decorator-pattern",
         "index": "apps/decorator-pattern/src/index.html",
@@ -17,9 +18,7 @@
           "apps/decorator-pattern/src/favicon.ico",
           "apps/decorator-pattern/src/assets"
         ],
-        "styles": [
-          "apps/decorator-pattern/src/styles.css"
-        ],
+        "styles": ["apps/decorator-pattern/src/styles.css"],
         "scripts": []
       },
       "configurations": {
@@ -52,11 +51,12 @@
           "sourceMap": true,
           "namedChunks": true
         }
-      },
-      "defaultConfiguration": "production"
+      }
     },
     "serve": {
       "executor": "@angular-devkit/build-angular:dev-server",
+      "defaultConfiguration": "development",
+      "continuous": true,
       "options": {
         "buildTarget": "decorator-pattern:build:production"
       },
@@ -68,16 +68,15 @@
           "buildTarget": "decorator-pattern:build:development"
         }
       },
-      "defaultConfiguration": "development"
+      "readyWhen": {
+        "signal": true
+      }
     },
     "extract-i18n": {
       "executor": "@angular-devkit/build-angular:extract-i18n",
       "options": {
         "buildTarget": "decorator-pattern:build"
       }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint"
     },
     "test": {
       "executor": "@angular-devkit/build-angular:karma",
@@ -88,9 +87,7 @@
         "polyfills": "apps/decorator-pattern/src/polyfills.ts",
         "styles": [],
         "scripts": [],
-        "assets": [
-          "apps/decorator-pattern/src/assets"
-        ]
+        "assets": ["apps/decorator-pattern/src/assets"]
       }
     }
   }

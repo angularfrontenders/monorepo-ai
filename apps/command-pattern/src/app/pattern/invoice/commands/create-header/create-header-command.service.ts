@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 
 // Services
 import { ModelService } from '../../services/model.service';
@@ -15,12 +15,10 @@ import { IResultCommand } from '../../../iResultCommand';
     providedIn: 'root'
 })
 export class CreateHeaderCommandService implements ICommandService {
-    public constructor(
-        private _modelService: ModelService,
-        private _validatorService: ValidatorService,
-        private _createHeaderCommandBuilderService: CreateHeaderCommandBuilderService,
-        private _createHeaderCommandDataService: CreateHeaderCommandDataService
-    ) {}
+    private _modelService = inject(ModelService);
+    private _validatorService = inject(ValidatorService);
+    private _createHeaderCommandBuilderService = inject(CreateHeaderCommandBuilderService);
+    private _createHeaderCommandDataService = inject(CreateHeaderCommandDataService);
 
     public async execute(): Promise<void> {
         // Get model
@@ -32,7 +30,7 @@ export class CreateHeaderCommandService implements ICommandService {
             const command: ICreateHeaderCommand = this._createHeaderCommandBuilderService.build(invoice);
             // Send command
             try {
-                const result: IResultCommand = await this._createHeaderCommandDataService.send(command);
+                const result: IResultCommand | undefined = await this._createHeaderCommandDataService.send(command);
             } catch (Error) {
                 console.log('Error');
             }

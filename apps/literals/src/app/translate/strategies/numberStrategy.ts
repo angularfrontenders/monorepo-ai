@@ -1,10 +1,10 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { ITranslateStrategy } from './iTranslateStrategy';
 import { DecimalPipe } from '@angular/common';
 
 @Injectable()
 export class NumberStrategy implements ITranslateStrategy {
-    public constructor(private _decimalPipe: DecimalPipe) {}
+    private _decimalPipe = inject(DecimalPipe);
 
     public canApply(index: number, text: string, value: any): boolean {
         const regNumber = this.getRegExp(index);

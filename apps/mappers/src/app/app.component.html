@@ -21,8 +21,10 @@
 
     <li>
         <h2>Map array from entities Observable</h2>
-        <div *ngFor="let entity of entitiesFrom; trackBy: entityId">
-            {{ entity | json }}
-        </div>
+        @for (entity of entitiesFrom; track entityId($index, entity)) {
+            <div>
+                {{ entity | json }}
+            </div>
+        }
     </li>
 </ul>

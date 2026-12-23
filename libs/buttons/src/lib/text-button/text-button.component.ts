@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { InvisibleComponentDirective } from '@af/utils';
 
@@ -11,10 +11,10 @@ export type buttonType = 'primary' | 'secondary';
  */
 @Component({
     selector: 'af-text-button',
-    standalone: true,
     imports: [CommonModule],
     templateUrl: './text-button.component.html',
     styleUrl: './text-button.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     hostDirectives: [{ directive: InvisibleComponentDirective }]
 })
 export class TextButtonComponent {

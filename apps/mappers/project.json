@@ -7,19 +7,15 @@
   "targets": {
     "build": {
       "executor": "@angular-devkit/build-angular:browser",
+      "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/mappers",
         "index": "apps/mappers/src/index.html",
         "main": "apps/mappers/src/main.ts",
         "polyfills": "apps/mappers/src/polyfills.ts",
         "tsConfig": "apps/mappers/tsconfig.app.json",
-        "assets": [
-          "apps/mappers/src/favicon.ico",
-          "apps/mappers/src/assets"
-        ],
-        "styles": [
-          "apps/mappers/src/styles.css"
-        ],
+        "assets": ["apps/mappers/src/favicon.ico", "apps/mappers/src/assets"],
+        "styles": ["apps/mappers/src/styles.css"],
         "scripts": []
       },
       "configurations": {
@@ -52,11 +48,12 @@
           "sourceMap": true,
           "namedChunks": true
         }
-      },
-      "defaultConfiguration": "production"
+      }
     },
     "serve": {
       "executor": "@angular-devkit/build-angular:dev-server",
+      "defaultConfiguration": "development",
+      "continuous": true,
       "options": {
         "buildTarget": "mappers:build:production"
       },
@@ -68,16 +65,15 @@
           "buildTarget": "mappers:build:development"
         }
       },
-      "defaultConfiguration": "development"
+      "readyWhen": {
+        "signal": true
+      }
     },
     "extract-i18n": {
       "executor": "@angular-devkit/build-angular:extract-i18n",
       "options": {
         "buildTarget": "mappers:build"
       }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint"
     },
     "test": {
       "executor": "@angular-devkit/build-angular:karma",

@@ -7,6 +7,7 @@
   "targets": {
     "build": {
       "executor": "@angular-devkit/build-angular:browser",
+      "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/memento-pattern",
         "index": "apps/memento-pattern/src/index.html",
@@ -17,9 +18,7 @@
           "apps/memento-pattern/src/favicon.ico",
           "apps/memento-pattern/src/assets"
         ],
-        "styles": [
-          "apps/memento-pattern/src/styles.css"
-        ],
+        "styles": ["apps/memento-pattern/src/styles.css"],
         "scripts": []
       },
       "configurations": {
@@ -52,11 +51,12 @@
           "sourceMap": true,
           "namedChunks": true
         }
-      },
-      "defaultConfiguration": "production"
+      }
     },
     "serve": {
       "executor": "@angular-devkit/build-angular:dev-server",
+      "defaultConfiguration": "development",
+      "continuous": true,
       "options": {
         "buildTarget": "memento-pattern:build:production"
       },
@@ -68,16 +68,15 @@
           "buildTarget": "memento-pattern:build:development"
         }
       },
-      "defaultConfiguration": "development"
+      "readyWhen": {
+        "signal": true
+      }
     },
     "extract-i18n": {
       "executor": "@angular-devkit/build-angular:extract-i18n",
       "options": {
         "buildTarget": "memento-pattern:build"
       }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint"
     },
     "test": {
       "executor": "@angular-devkit/build-angular:karma",

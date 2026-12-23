@@ -1,10 +1,10 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { ITranslateStrategy } from './iTranslateStrategy';
 import { CurrencyPipe } from '@angular/common';
 
 @Injectable()
 export class CurrencyStrategy implements ITranslateStrategy {
-    public constructor(private _currencyPipe: CurrencyPipe) {}
+    private _currencyPipe = inject(CurrencyPipe);
 
     public canApply(index: number, text: string, value: any): boolean {
         const regCurrency = this.getRegExp(index);

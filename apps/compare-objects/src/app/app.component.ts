@@ -1,20 +1,22 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { IModel } from './model/iModel';
 import { ComparerService } from './comparer/comparer.service';
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
-    styleUrls: ['./app.component.css']
+    styleUrls: ['./app.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AppComponent implements OnInit {
+    private _comparerService = inject(ComparerService);
+
     title = 'Compare objects';
     objectA: IModel;
     objectB: IModel;
     objectC: IModel;
     resultEqualsAB: boolean;
     resultEqualsAC: boolean;
-
-    constructor(private _comparerService: ComparerService) {}
 
     ngOnInit(): void {
         this.objectA = {

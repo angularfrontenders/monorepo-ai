@@ -1,12 +1,12 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+
 import { ArticleLayoutComponent } from '@af/layouts';
 
 @Component({
     selector: 'af-article-one',
-    standalone: true,
-    imports: [CommonModule, ArticleLayoutComponent],
+    imports: [ArticleLayoutComponent],
     templateUrl: './article_one.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './article_one.component.css'
 })
 export class ArticleOneComponent {}

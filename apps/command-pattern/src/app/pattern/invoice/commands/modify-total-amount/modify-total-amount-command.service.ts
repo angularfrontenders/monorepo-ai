@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 
 // Services
 import { ModelService } from '../../services/model.service';
@@ -16,12 +16,10 @@ import { IModifyTotalAmountCommand } from './iModifyTotalAmountCommand';
     providedIn: 'root'
 })
 export class ModifyTotalAmountCommandService implements ICommandService {
-    public constructor(
-        private _modelService: ModelService,
-        private _validatorService: ValidatorService,
-        private _modifyTotalAmountCommandBuilderService: ModifyTotalAmountCommandBuilderService,
-        private _modifyTotalAmountCommandDataService: ModifyTotalAmountCommandDataService
-    ) {}
+    private _modelService = inject(ModelService);
+    private _validatorService = inject(ValidatorService);
+    private _modifyTotalAmountCommandBuilderService = inject(ModifyTotalAmountCommandBuilderService);
+    private _modifyTotalAmountCommandDataService = inject(ModifyTotalAmountCommandDataService);
 
     public async execute(): Promise<void> {
         // Get model

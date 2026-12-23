@@ -1,16 +1,17 @@
 <!--The content below is only a placeholder and can be replaced.-->
 <div style="text-align: center">
     <h1>{{ title }}</h1>
-    <img src="../assets/angular-frontenders.png" />
+    <img
+        src="../assets/angular-frontenders.png"
+        alt="angular frontenders logo" />
 </div>
 Climate zone:
 <select [(ngModel)]="configuration.zone">
-    <option
-        *ngFor="let x of zones"
-        [value]="x.id"
-        [selected]="configuration.zone === x.id">
-        {{ x.name }}
-    </option>
+    @for (x of zones; track x) {
+        <option [value]="x.id" [selected]="configuration.zone === x.id">
+            {{ x.name }}
+        </option>
+    }
 </select>
 <br />
 Humidity [0-1]:
