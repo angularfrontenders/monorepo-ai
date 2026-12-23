@@ -13,11 +13,6 @@
     },
     "lint": {
       "dependsOn": ["^lint"],
-      "inputs": ["default", "{workspaceRoot}/eslint.config.mjs"],
-      "cache": true
-    },
-    "@nx/eslint:lint": {
-      "dependsOn": ["^lint"],
       "inputs": [
         "default",
         "^default",
@@ -128,5 +123,14 @@
   },
   "affected": {
     "legacy": true
-  }
+  },
+  "plugins": [
+    {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "cwd": "workspaceRoot",
+        "targetName": "lint"
+      }
+    }
+  ]
 }

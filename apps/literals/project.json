@@ -83,9 +83,6 @@
         "scripts": [],
         "assets": []
       }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint"
     }
   }
 }

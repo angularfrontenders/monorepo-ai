@@ -72,9 +72,6 @@
         "buildTarget": "mappers:build"
       }
     },
-    "lint": {
-      "executor": "@nx/eslint:lint"
-    },
     "test": {
       "executor": "@angular-devkit/build-angular:karma",
       "options": {
