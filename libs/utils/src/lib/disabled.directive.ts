@@ -2,7 +2,6 @@ import { Directive, input } from '@angular/core';
 
 @Directive({
     selector: '[afDisabled]',
-    standalone: true,
     host: {
         '[attr.disabled]': 'afDisabled()'
     }
