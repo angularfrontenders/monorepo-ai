@@ -8,7 +8,7 @@ pre-commit:
     - name: lint
       glob: "{apps,libs}/**/*.{ts,html}"
       stage_fixed: true
-      run: npx --no nx affected --target lint --uncommitted --fix true
+      run: npx --no nx affected --target lint --uncommitted --fix
 
 pre-push:
   jobs:
