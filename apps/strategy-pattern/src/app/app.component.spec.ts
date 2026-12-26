@@ -1,14 +1,13 @@
 import { TestBed, waitForAsync } from '@angular/core/testing';
-import { RouterModule } from '@angular/router';
+import { provideRouter } from '@angular/router';
 import { AppComponent } from './app.component';
 import { PatternModule } from './pattern/pattern.module';
-import { FormsModule } from '@angular/forms';
 
 describe('AppComponent', () => {
     beforeEach(waitForAsync(() => {
         TestBed.configureTestingModule({
-            imports: [RouterModule.forRoot([]), FormsModule, PatternModule],
-            declarations: [AppComponent]
+            imports: [AppComponent, PatternModule],
+            providers: [provideRouter([])]
         }).compileComponents();
     }));
 

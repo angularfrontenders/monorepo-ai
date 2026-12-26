@@ -7,9 +7,8 @@ import { TranslatePipe } from './translate.pipe';
 import * as strategies from './strategies/index';
 
 @NgModule({
-    declarations: [TranslatePipe],
     exports: [TranslatePipe],
-    imports: [CommonModule, ResourcesModule],
+    imports: [CommonModule, ResourcesModule, TranslatePipe],
     providers: [
         DatePipe,
         CurrencyPipe,

@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 // Services
 import { ModelService } from './pattern/invoice/services/model.service';
@@ -10,8 +11,7 @@ import { IInvoice } from './pattern/iInvoice';
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
-    styleUrls: ['./app.component.css'],
-    standalone: false
+    imports: [FormsModule]
 })
 export class AppComponent {
     private _modelService = inject(ModelService);
@@ -25,7 +25,7 @@ export class AppComponent {
         this.invoice = this._modelService.create();
     }
 
-    public async totalAmountBlur($event: UIEvent): Promise<void> {
+    public async totalAmountBlur($event: FocusEvent): Promise<void> {
         await this._invoiceInvokerService.invokeInvoiceCommand(CommandName.ModifyTotalAmount);
     }
 }

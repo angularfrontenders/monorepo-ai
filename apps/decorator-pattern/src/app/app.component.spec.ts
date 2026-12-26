@@ -1,12 +1,11 @@
 import { TestBed, fakeAsync } from '@angular/core/testing';
-import { RouterModule } from '@angular/router';
+
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
     beforeEach(fakeAsync(() => {
         TestBed.configureTestingModule({
-            imports: [RouterModule.forRoot([])],
-            declarations: [AppComponent]
+            imports: [AppComponent]
         }).compileComponents();
     }));
 

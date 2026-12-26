@@ -1,3 +1,4 @@
+import { JsonPipe } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { IModel } from './model/iModel';
 import { ComparerService } from './comparer/comparer.service';
@@ -5,7 +6,7 @@ import { ComparerService } from './comparer/comparer.service';
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.css'],
-    standalone: false
+    imports: [JsonPipe]
 })
 export class AppComponent implements OnInit {
     private _comparerService = inject(ComparerService);

@@ -1,5 +1,4 @@
 import { TestBed, waitForAsync } from '@angular/core/testing';
-import { RouterModule } from '@angular/router';
 import { ModelService } from './pattern/invoice/services/model.service';
 import { InvoiceInvokerService } from './pattern/invoice/invoker/invoice-invoker.service';
 import { AppComponent } from './app.component';
@@ -7,12 +6,11 @@ import { AppComponent } from './app.component';
 describe('AppComponent', () => {
     beforeEach(waitForAsync(() => {
         TestBed.configureTestingModule({
-            imports: [RouterModule.forRoot([])],
+            imports: [AppComponent],
             providers: [
                 { provide: ModelService, useValue: new ModelService() },
                 { provide: InvoiceInvokerService, useValue: {} }
-            ],
-            declarations: [AppComponent]
+            ]
         }).compileComponents();
     }));
 

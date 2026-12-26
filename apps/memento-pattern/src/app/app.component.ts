@@ -6,8 +6,7 @@ import { IPerson } from './pattern/entities/iPerson';
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
-    styleUrls: ['./app.component.css'],
-    standalone: false
+    providers: [PersonModelService]
 })
 export class AppComponent implements OnInit {
     private _personModelService = inject(PersonModelService);

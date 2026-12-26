@@ -1,13 +1,9 @@
-import { enableProdMode, provideZoneChangeDetection } from '@angular/core';
-import { platformBrowser } from '@angular/platform-browser';
+import { provideZoneChangeDetection } from '@angular/core';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
+import { bootstrapApplication } from '@angular/platform-browser';
 
-import { AppModule } from './app/app.module';
-import { environment } from './environments/environment';
+import { AppComponent } from './app/app.component';
 
-if (environment.production) {
-    enableProdMode();
-}
-
-platformBrowser()
-    .bootstrapModule(AppModule, { applicationProviders: [provideZoneChangeDetection()] })
-    .catch((err) => console.error(err));
+bootstrapApplication(AppComponent, {
+    providers: [provideZoneChangeDetection(), provideHttpClient(withXhr(), withInterceptorsFromDi())]
+}).catch((err) => console.error(err));

@@ -5,7 +5,7 @@ import { EntityMapperService } from './mapper/entityMapper.service';
 describe('AppComponent', () => {
     beforeEach(waitForAsync(() => {
         TestBed.configureTestingModule({
-            declarations: [AppComponent],
+            imports: [AppComponent],
             providers: [EntityMapperService]
         }).compileComponents();
     }));

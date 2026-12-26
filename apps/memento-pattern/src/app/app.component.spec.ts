@@ -1,5 +1,5 @@
 import { TestBed, waitForAsync } from '@angular/core/testing';
-import { RouterModule } from '@angular/router';
+
 import { AppComponent } from './app.component';
 import { PersonModelService } from './pattern/services/personModel.service';
 
@@ -28,9 +28,8 @@ class MockPersonModelService {
 describe('AppComponent', () => {
     beforeEach(waitForAsync(() => {
         TestBed.configureTestingModule({
-            imports: [RouterModule.forRoot([])],
-            providers: [{ provide: PersonModelService, useValue: new MockPersonModelService() }],
-            declarations: [AppComponent]
+            imports: [AppComponent],
+            providers: [{ provide: PersonModelService, useValue: new MockPersonModelService() }]
         }).compileComponents();
     }));
 

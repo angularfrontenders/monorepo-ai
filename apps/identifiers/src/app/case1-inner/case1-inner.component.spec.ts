@@ -8,7 +8,7 @@ describe('Case1InnerComponent', () => {
 
     beforeEach(waitForAsync(() => {
         TestBed.configureTestingModule({
-            declarations: [Case1InnerComponent]
+            imports: [Case1InnerComponent]
         }).compileComponents();
     }));
 

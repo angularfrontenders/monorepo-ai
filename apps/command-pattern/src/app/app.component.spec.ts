@@ -1,6 +1,4 @@
-import { FormsModule } from '@angular/forms';
 import { TestBed, waitForAsync } from '@angular/core/testing';
-import { RouterModule } from '@angular/router';
 import { AppComponent } from './app.component';
 import { ModelService } from './pattern/invoice/services/model.service';
 import { InvoiceInvokerService } from './pattern/invoice/invoker/invoice-invoker.service';
@@ -9,13 +7,12 @@ import { ModifyTotalAmountCommandService } from './pattern/invoice/commands/modi
 describe('AppComponent', () => {
     beforeEach(waitForAsync(() => {
         TestBed.configureTestingModule({
-            imports: [FormsModule, RouterModule.forRoot([])],
+            imports: [AppComponent],
             providers: [
                 { provide: ModelService, useValue: new ModelService() },
                 { provide: InvoiceInvokerService, useValue: {} },
                 { provide: ModifyTotalAmountCommandService, useValue: {} }
-            ],
-            declarations: [AppComponent]
+            ]
         }).compileComponents();
     }));
 

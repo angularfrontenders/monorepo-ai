@@ -1,3 +1,4 @@
+import { JsonPipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 
 import { InvoiceBuilder } from './pattern/invoiceBuilder';
@@ -6,8 +7,7 @@ import { IInvoice } from './pattern/iInvoice';
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
-    styleUrls: ['./app.component.css'],
-    standalone: false
+    imports: [JsonPipe]
 })
 export class AppComponent implements OnInit {
     public title = 'Builder pattern';
