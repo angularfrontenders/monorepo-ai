@@ -1,7 +1,6 @@
 <button
     class="af-button"
-    [ngClass]="
-        type() === 'secondary' ? 'af-button--secondary' : 'af-button--primary'
-    ">
+    [class.af-button--secondary]="type() === 'secondary'"
+    [class.af-button--primary]="type() !== 'secondary'">
     {{ label() }}
 </button>
