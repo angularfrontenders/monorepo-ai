@@ -16,6 +16,6 @@ export type buttonType = 'primary' | 'secondary';
     hostDirectives: [{ directive: InvisibleComponentDirective }]
 })
 export class TextButtonComponent {
-    label = input<string>('');
-    type = input<buttonType>('primary');
+    public label = input<string>('');
+    public type = input<buttonType>('primary');
 }
