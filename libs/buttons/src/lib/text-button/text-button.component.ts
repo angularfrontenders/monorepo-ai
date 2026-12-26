@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { InvisibleComponentDirective } from '@af/utils';
 
@@ -14,10 +14,9 @@ export type buttonType = 'primary' | 'secondary';
     imports: [CommonModule],
     templateUrl: './text-button.component.html',
     styleUrl: './text-button.component.scss',
-    changeDetection: ChangeDetectionStrategy.Eager,
     hostDirectives: [{ directive: InvisibleComponentDirective }]
 })
 export class TextButtonComponent {
-    @Input() label = '';
-    @Input() type: buttonType = 'primary';
+    label = input<string>('');
+    type = input<buttonType>('primary');
 }
