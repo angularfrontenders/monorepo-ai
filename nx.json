@@ -9,6 +9,10 @@
       "dependsOn": ["^test"],
       "outputs": ["{projectRoot}/coverage"],
       "inputs": ["default", "^default", "{workspaceRoot}/karma.conf.js"],
+      "options": {
+        "watch": false,
+        "browsers": "ChromeHeadless"
+      },
       "cache": true
     },
     "lint": {
