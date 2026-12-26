@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { Observable, of, from } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -10,17 +10,16 @@ import { IEntity } from './mapper/iEntity';
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AppComponent implements OnInit {
     private _entityMapperService = inject(EntityMapperService);
 
     title = 'mappers';
-    readEntities: Array<IReadEntity>;
-    entity: IEntity;
-    entities: Array<IEntity>;
-    entitiesOf$: Observable<Array<IEntity>>;
+    readEntities!: Array<IReadEntity>;
+    entity!: IEntity;
+    entities!: Array<IEntity>;
+    entitiesOf$!: Observable<Array<IEntity>>;
     entitiesFrom: Array<IEntity> = [];
 
     ngOnInit(): void {
@@ -60,6 +59,6 @@ export class AppComponent implements OnInit {
     }
 
     public entityId(index: number, entity: IEntity): string {
-        return entity.id;
+        return entity.id ?? '';
     }
 }

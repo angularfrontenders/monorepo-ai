@@ -7,6 +7,6 @@ export interface ICountry {
 export interface IPerson {
     id?: string;
     name?: string;
-    country?: ICountry;
+    country?: ICountry | null;
     birthDate?: Date;
 }

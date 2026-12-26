@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject } from '@angular/core';
 
 // Services
 import { ModelService } from './pattern/invoice/services/model.service';
@@ -6,13 +6,11 @@ import { InvoiceInvokerService } from './pattern/invoice/invoker/invoice-invoker
 import { CommandName } from './pattern/invoice/commands/commands';
 // Interfaces
 import { IInvoice } from './pattern/iInvoice';
-import { ICommandService } from './pattern/iCommandService';
 
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AppComponent {
