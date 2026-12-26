@@ -1,10 +1,12 @@
 import { Component } from '@angular/core';
 
+import { TranslateModule } from './translate/translate.module';
+
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.css'],
-    standalone: false
+    imports: [TranslateModule]
 })
 export class AppComponent {
     public get values(): Array<string | Date | number> {

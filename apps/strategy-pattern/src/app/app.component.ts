@@ -1,4 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 import { ContextService } from './pattern/context.service';
 import { IConfiguration } from './pattern/iConfiguration';
@@ -13,7 +14,7 @@ interface IClimateZone {
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.css'],
-    standalone: false
+    imports: [FormsModule]
 })
 export class AppComponent implements OnInit {
     private _contextService = inject(ContextService);

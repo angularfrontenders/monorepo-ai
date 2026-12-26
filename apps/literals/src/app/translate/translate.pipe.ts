@@ -3,10 +3,7 @@ import * as strategies from './strategies/index';
 
 import { ResourcesService, ITextResource } from '../resources/resources.service';
 
-@Pipe({
-    name: 'translate',
-    standalone: false
-})
+@Pipe({ name: 'translate' })
 export class TranslatePipe implements PipeTransform {
     private _resourcesService = inject(ResourcesService);
     private _stringStrategy = inject(strategies.StringStrategy);

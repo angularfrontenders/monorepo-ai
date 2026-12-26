@@ -1,3 +1,4 @@
+import { AsyncPipe, JsonPipe } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { Observable, of, from } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -9,8 +10,8 @@ import { IEntity } from './mapper/iEntity';
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
-    styleUrls: ['./app.component.css'],
-    standalone: false
+    imports: [AsyncPipe, JsonPipe],
+    providers: [EntityMapperService]
 })
 export class AppComponent implements OnInit {
     private _entityMapperService = inject(EntityMapperService);

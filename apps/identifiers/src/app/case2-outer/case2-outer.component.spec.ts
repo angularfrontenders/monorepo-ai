@@ -9,7 +9,7 @@ describe('Case2OuterComponent', () => {
 
     beforeEach(waitForAsync(() => {
         TestBed.configureTestingModule({
-            declarations: [Case2OuterComponent],
+            imports: [Case2OuterComponent],
             schemas: [CUSTOM_ELEMENTS_SCHEMA]
         }).compileComponents();
     }));
