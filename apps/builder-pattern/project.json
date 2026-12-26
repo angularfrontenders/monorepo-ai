@@ -12,7 +12,6 @@
       "options": {
         "outputPath": "dist/apps/builder-pattern",
         "browser": "apps/builder-pattern/src/main.ts",
-
         "tsConfig": "apps/builder-pattern/tsconfig.app.json",
         "assets": [
           {
@@ -81,11 +80,12 @@
       }
     },
     "test": {
-      "executor": "@angular-devkit/build-angular:karma",
+      "executor": "@angular/build:karma",
       "options": {
         "main": "apps/builder-pattern/src/test.ts",
         "tsConfig": "apps/builder-pattern/tsconfig.spec.json",
         "karmaConfig": "apps/builder-pattern/karma.conf.js",
+        "polyfills": ["zone.js"],
         "styles": [],
         "scripts": [],
         "assets": ["apps/builder-pattern/src/assets"]
