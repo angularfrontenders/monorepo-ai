@@ -9,8 +9,7 @@
     "noFallthroughCasesInSwitch": true,
     "module": "preserve",
     "moduleResolution": "bundler",
-    "lib": ["dom", "es2022"],
-    "ignoreDeprecations": "6.0"
+    "lib": ["dom", "es2022"]
   },
   "files": [],
   "include": [],
@@ -19,11 +18,10 @@
       "path": "./tsconfig.lib.json"
     }
   ],
-  "extends": "../../tsconfig.base.json",
+  "extends": "./../../tsconfig.base.json",
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
     "strictInjectionParameters": true,
-    "strictInputAccessModifiers": true,
-    "strictTemplates": true
+    "strictInputAccessModifiers": true
   }
 }

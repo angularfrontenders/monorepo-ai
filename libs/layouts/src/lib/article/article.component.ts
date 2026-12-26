@@ -1,10 +1,8 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
     selector: 'af-article-layout',
-    imports: [],
     templateUrl: './article.component.html',
-    styleUrl: './article.component.css',
-    changeDetection: ChangeDetectionStrategy.OnPush
+    styleUrl: './article.component.css'
 })
 export class ArticleLayoutComponent {}
