@@ -6,17 +6,18 @@
   "prefix": "app",
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:browser",
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/command-pattern-manager-queue",
-        "index": "apps/command-pattern-manager-queue/src/index.html",
-        "main": "apps/command-pattern-manager-queue/src/main.ts",
-        "polyfills": "apps/command-pattern-manager-queue/src/polyfills.ts",
+        "browser": "apps/command-pattern-manager-queue/src/main.ts",
         "tsConfig": "apps/command-pattern-manager-queue/tsconfig.app.json",
         "assets": [
-          "apps/command-pattern-manager-queue/src/favicon.ico",
-          "apps/command-pattern-manager-queue/src/assets"
+          {
+            "glob": "**/*",
+            "input": "apps/command-pattern/public"
+          }
         ],
         "styles": ["apps/command-pattern-manager-queue/src/styles.css"],
         "scripts": []
@@ -38,22 +39,16 @@
           "outputHashing": "all"
         },
         "development": {
-          "buildOptimizer": false,
           "optimization": false,
-          "vendorChunk": true,
           "extractLicenses": false,
-          "sourceMap": true,
-          "namedChunks": true
+          "sourceMap": true
         }
       }
     },
     "serve": {
-      "executor": "@angular-devkit/build-angular:dev-server",
+      "executor": "@angular/build:dev-server",
       "defaultConfiguration": "development",
       "continuous": true,
-      "options": {
-        "buildTarget": "command-pattern-manager-queue:build:production"
-      },
       "configurations": {
         "production": {
           "buildTarget": "command-pattern-manager-queue:build:production"
@@ -67,18 +62,31 @@
       }
     },
     "extract-i18n": {
-      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "executor": "@angular/build:extract-i18n",
       "options": {
         "buildTarget": "command-pattern-manager-queue:build"
       }
     },
+    "serve-static": {
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
+      },
+      "dependsOn": ["build"],
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "command-pattern-manager-queue:build",
+        "staticFilePath": "dist/apps/command-pattern-manager-queue/browser",
+        "spa": true
+      }
+    },
     "test": {
-      "executor": "@angular-devkit/build-angular:karma",
+      "executor": "@angular/build:karma",
       "options": {
         "main": "apps/command-pattern-manager-queue/src/test.ts",
         "tsConfig": "apps/command-pattern-manager-queue/tsconfig.spec.json",
         "karmaConfig": "apps/command-pattern-manager-queue/karma.conf.js",
-        "polyfills": "apps/command-pattern-manager-queue/src/polyfills.ts",
+        "polyfills": ["zone.js"],
         "styles": [],
         "scripts": [],
         "assets": []
