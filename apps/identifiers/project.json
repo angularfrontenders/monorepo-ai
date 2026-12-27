@@ -6,17 +6,18 @@
   "prefix": "app",
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:browser",
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/identifiers",
-        "index": "apps/identifiers/src/index.html",
-        "main": "apps/identifiers/src/main.ts",
-        "polyfills": "apps/identifiers/src/polyfills.ts",
+        "browser": "apps/identifiers/src/main.ts",
         "tsConfig": "apps/identifiers/tsconfig.app.json",
         "assets": [
-          "apps/identifiers/src/favicon.ico",
-          "apps/identifiers/src/assets"
+          {
+            "glob": "**/*",
+            "input": "apps/identifiers/public"
+          }
         ],
         "styles": ["apps/identifiers/src/styles.css"],
         "scripts": []
@@ -39,22 +40,16 @@
           "outputHashing": "all"
         },
         "development": {
-          "buildOptimizer": false,
           "optimization": false,
-          "vendorChunk": true,
           "extractLicenses": false,
-          "sourceMap": true,
-          "namedChunks": true
+          "sourceMap": true
         }
       }
     },
     "serve": {
-      "executor": "@angular-devkit/build-angular:dev-server",
+      "executor": "@angular/build:dev-server",
       "defaultConfiguration": "development",
       "continuous": true,
-      "options": {
-        "buildTarget": "identifiers:build:production"
-      },
       "configurations": {
         "production": {
           "buildTarget": "identifiers:build:production"
@@ -68,18 +63,18 @@
       }
     },
     "extract-i18n": {
-      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "executor": "@angular/build:extract-i18n",
       "options": {
         "buildTarget": "identifiers:build"
       }
     },
     "test": {
-      "executor": "@angular-devkit/build-angular:karma",
+      "executor": "@angular/build:karma",
       "options": {
         "main": "apps/identifiers/src/test.ts",
         "tsConfig": "apps/identifiers/tsconfig.spec.json",
         "karmaConfig": "apps/identifiers/karma.conf.js",
-        "polyfills": "apps/identifiers/src/polyfills.ts",
+        "polyfills": ["zone.js"],
         "styles": [],
         "scripts": [],
         "assets": []
