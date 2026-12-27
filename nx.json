@@ -9,6 +9,10 @@
       "dependsOn": ["^test"],
       "outputs": ["{projectRoot}/coverage"],
       "inputs": ["default", "^default", "{workspaceRoot}/karma.conf.js"],
+      "options": {
+        "watch": false,
+        "browsers": "ChromeHeadless"
+      },
       "cache": true
     },
     "lint": {
@@ -36,6 +40,11 @@
       "inputs": ["default", "^default"]
     },
     "@angular-devkit/build-angular:application": {
+      "cache": true,
+      "dependsOn": ["^build"],
+      "inputs": ["default", "^default"]
+    },
+    "@angular/build:application": {
       "cache": true,
       "dependsOn": ["^build"],
       "inputs": ["default", "^default"]

@@ -8,7 +8,7 @@
     "moduleResolution": "bundler",
     "isolatedModules": true
   },
-  "files": ["src/test.ts", "src/polyfills.ts"],
+  "files": ["src/test.ts"],
   "include": [
     "**/*.spec.ts",
     "**/*.test.ts",

@@ -1,15 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 
 import { SubscriberTemplate } from './pattern/subscriberTemplate';
-import { VipSubscriber } from './pattern/subscribers/VipSubscriber';
+import { VipSubscriber } from './pattern/subscribers/vipSubscriber';
 import { LaundryComplement } from './pattern/complements/laundryComplement';
 import { BigTowelComplement } from './pattern/complements/bigTowelComplement';
 
 @Component({
     selector: 'app-root',
-    templateUrl: './app.component.html',
-    styleUrls: ['./app.component.css'],
-    imports: []
+    templateUrl: './app.component.html'
 })
 export class AppComponent implements OnInit {
     public title = 'Decorator pattern';

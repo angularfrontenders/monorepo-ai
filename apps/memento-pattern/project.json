@@ -6,17 +6,18 @@
   "prefix": "app",
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:browser",
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/memento-pattern",
-        "index": "apps/memento-pattern/src/index.html",
-        "main": "apps/memento-pattern/src/main.ts",
-        "polyfills": "apps/memento-pattern/src/polyfills.ts",
+        "browser": "apps/memento-pattern/src/main.ts",
         "tsConfig": "apps/memento-pattern/tsconfig.app.json",
         "assets": [
-          "apps/memento-pattern/src/favicon.ico",
-          "apps/memento-pattern/src/assets"
+          {
+            "glob": "**/*",
+            "input": "apps/memento-pattern/public"
+          }
         ],
         "styles": ["apps/memento-pattern/src/styles.css"],
         "scripts": []
@@ -38,22 +39,16 @@
           "outputHashing": "all"
         },
         "development": {
-          "buildOptimizer": false,
           "optimization": false,
-          "vendorChunk": true,
           "extractLicenses": false,
-          "sourceMap": true,
-          "namedChunks": true
+          "sourceMap": true
         }
       }
     },
     "serve": {
-      "executor": "@angular-devkit/build-angular:dev-server",
+      "executor": "@angular/build:dev-server",
       "defaultConfiguration": "development",
       "continuous": true,
-      "options": {
-        "buildTarget": "memento-pattern:build:production"
-      },
       "configurations": {
         "production": {
           "buildTarget": "memento-pattern:build:production"
@@ -67,18 +62,31 @@
       }
     },
     "extract-i18n": {
-      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "executor": "@angular/build:extract-i18n",
       "options": {
         "buildTarget": "memento-pattern:build"
       }
     },
+    "serve-static": {
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
+      },
+      "dependsOn": ["build"],
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "memento-pattern:build",
+        "staticFilePath": "dist/apps/memento-pattern/browser",
+        "spa": true
+      }
+    },
     "test": {
-      "executor": "@angular-devkit/build-angular:karma",
+      "executor": "@angular/build:karma",
       "options": {
         "main": "apps/memento-pattern/src/test.ts",
         "tsConfig": "apps/memento-pattern/tsconfig.spec.json",
         "karmaConfig": "apps/memento-pattern/karma.conf.js",
-        "polyfills": "apps/memento-pattern/src/polyfills.ts",
+        "polyfills": ["zone.js"],
         "styles": [],
         "scripts": [],
         "assets": []

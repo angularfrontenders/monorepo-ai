@@ -6,17 +6,18 @@
   "prefix": "app",
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:browser",
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/compare-objects",
-        "index": "apps/compare-objects/src/index.html",
-        "main": "apps/compare-objects/src/main.ts",
-        "polyfills": "apps/compare-objects/src/polyfills.ts",
+        "browser": "apps/compare-objects/src/main.ts",
         "tsConfig": "apps/compare-objects/tsconfig.app.json",
         "assets": [
-          "apps/compare-objects/src/favicon.ico",
-          "apps/compare-objects/src/assets"
+          {
+            "glob": "**/*",
+            "input": "apps/compare-objects/public"
+          }
         ],
         "styles": ["apps/compare-objects/src/styles.css"],
         "scripts": []
@@ -38,22 +39,16 @@
           "outputHashing": "all"
         },
         "development": {
-          "buildOptimizer": false,
           "optimization": false,
-          "vendorChunk": true,
           "extractLicenses": false,
-          "sourceMap": true,
-          "namedChunks": true
+          "sourceMap": true
         }
       }
     },
     "serve": {
-      "executor": "@angular-devkit/build-angular:dev-server",
+      "executor": "@angular/build:dev-server",
       "defaultConfiguration": "development",
       "continuous": true,
-      "options": {
-        "buildTarget": "compare-objects:build:production"
-      },
       "configurations": {
         "production": {
           "buildTarget": "compare-objects:build:production"
@@ -67,21 +62,34 @@
       }
     },
     "extract-i18n": {
-      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "executor": "@angular/build:extract-i18n",
       "options": {
         "buildTarget": "compare-objects:build"
       }
     },
+    "serve-static": {
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
+      },
+      "dependsOn": ["build"],
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "compare-objects:build",
+        "staticFilePath": "dist/apps/compare-objects/browser",
+        "spa": true
+      }
+    },
     "test": {
-      "executor": "@angular-devkit/build-angular:karma",
+      "executor": "@angular/build:karma",
       "options": {
         "main": "apps/compare-objects/src/test.ts",
         "tsConfig": "apps/compare-objects/tsconfig.spec.json",
         "karmaConfig": "apps/compare-objects/karma.conf.js",
-        "polyfills": "apps/compare-objects/src/polyfills.ts",
+        "polyfills": ["zone.js"],
         "styles": [],
         "scripts": [],
-        "assets": ["apps/compare-objects/src/assets"]
+        "assets": ["apps/compare-objects/public/assets"]
       }
     }
   }

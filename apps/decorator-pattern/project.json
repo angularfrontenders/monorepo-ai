@@ -6,17 +6,18 @@
   "prefix": "app",
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:browser",
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/decorator-pattern",
-        "index": "apps/decorator-pattern/src/index.html",
-        "main": "apps/decorator-pattern/src/main.ts",
-        "polyfills": "apps/decorator-pattern/src/polyfills.ts",
+        "browser": "apps/decorator-pattern/src/main.ts",
         "tsConfig": "apps/decorator-pattern/tsconfig.app.json",
         "assets": [
-          "apps/decorator-pattern/src/favicon.ico",
-          "apps/decorator-pattern/src/assets"
+          {
+            "glob": "**/*",
+            "input": "apps/decorator-pattern/public"
+          }
         ],
         "styles": ["apps/decorator-pattern/src/styles.css"],
         "scripts": []
@@ -38,22 +39,16 @@
           "outputHashing": "all"
         },
         "development": {
-          "buildOptimizer": false,
           "optimization": false,
-          "vendorChunk": true,
           "extractLicenses": false,
-          "sourceMap": true,
-          "namedChunks": true
+          "sourceMap": true
         }
       }
     },
     "serve": {
-      "executor": "@angular-devkit/build-angular:dev-server",
+      "executor": "@angular/build:dev-server",
       "defaultConfiguration": "development",
       "continuous": true,
-      "options": {
-        "buildTarget": "decorator-pattern:build:production"
-      },
       "configurations": {
         "production": {
           "buildTarget": "decorator-pattern:build:production"
@@ -67,21 +62,34 @@
       }
     },
     "extract-i18n": {
-      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "executor": "@angular/build:extract-i18n",
       "options": {
         "buildTarget": "decorator-pattern:build"
       }
     },
+    "serve-static": {
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
+      },
+      "dependsOn": ["build"],
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "decorator-pattern:build",
+        "staticFilePath": "dist/apps/decorator-pattern/browser",
+        "spa": true
+      }
+    },
     "test": {
-      "executor": "@angular-devkit/build-angular:karma",
+      "executor": "@angular/build:karma",
       "options": {
         "main": "apps/decorator-pattern/src/test.ts",
         "tsConfig": "apps/decorator-pattern/tsconfig.spec.json",
         "karmaConfig": "apps/decorator-pattern/karma.conf.js",
-        "polyfills": "apps/decorator-pattern/src/polyfills.ts",
+        "polyfills": ["zone.js"],
         "styles": [],
         "scripts": [],
-        "assets": ["apps/decorator-pattern/src/assets"]
+        "assets": ["apps/decorator-pattern/public/assets"]
       }
     }
   }
