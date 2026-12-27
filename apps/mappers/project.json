@@ -11,9 +11,7 @@
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/mappers",
-
         "browser": "apps/mappers/src/main.ts",
-
         "tsConfig": "apps/mappers/tsconfig.app.json",
         "assets": [
           {
