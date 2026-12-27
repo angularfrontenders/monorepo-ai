@@ -6,15 +6,21 @@
   "prefix": "app",
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:browser",
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/mappers",
-        "index": "apps/mappers/src/index.html",
-        "main": "apps/mappers/src/main.ts",
-        "polyfills": "apps/mappers/src/polyfills.ts",
+
+        "browser": "apps/mappers/src/main.ts",
+
         "tsConfig": "apps/mappers/tsconfig.app.json",
-        "assets": ["apps/mappers/src/favicon.ico", "apps/mappers/src/assets"],
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/mappers/public"
+          }
+        ],
         "styles": ["apps/mappers/src/styles.css"],
         "scripts": []
       },
@@ -36,22 +42,16 @@
           "outputHashing": "all"
         },
         "development": {
-          "buildOptimizer": false,
           "optimization": false,
-          "vendorChunk": true,
           "extractLicenses": false,
-          "sourceMap": true,
-          "namedChunks": true
+          "sourceMap": true
         }
       }
     },
     "serve": {
-      "executor": "@angular-devkit/build-angular:dev-server",
+      "executor": "@angular/build:dev-server",
       "defaultConfiguration": "development",
       "continuous": true,
-      "options": {
-        "buildTarget": "mappers:build:production"
-      },
       "configurations": {
         "production": {
           "buildTarget": "mappers:build:production"
@@ -65,18 +65,31 @@
       }
     },
     "extract-i18n": {
-      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "executor": "@angular/build:extract-i18n",
       "options": {
         "buildTarget": "mappers:build"
       }
     },
+    "serve-static": {
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
+      },
+      "dependsOn": ["build"],
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "mappers:build",
+        "staticFilePath": "dist/apps/mappers/browser",
+        "spa": true
+      }
+    },
     "test": {
-      "executor": "@angular-devkit/build-angular:karma",
+      "executor": "@angular/build:karma",
       "options": {
         "main": "apps/mappers/src/test.ts",
         "tsConfig": "apps/mappers/tsconfig.spec.json",
         "karmaConfig": "apps/mappers/karma.conf.js",
-        "polyfills": "apps/mappers/src/polyfills.ts",
+        "polyfills": ["zone.js"],
         "styles": [],
         "scripts": [],
         "assets": []
