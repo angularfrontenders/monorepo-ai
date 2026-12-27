@@ -6,17 +6,18 @@
   "prefix": "app",
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:browser",
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/strategy-pattern",
-        "index": "apps/strategy-pattern/src/index.html",
-        "main": "apps/strategy-pattern/src/main.ts",
-        "polyfills": "apps/strategy-pattern/src/polyfills.ts",
+        "browser": "apps/strategy-pattern/src/main.ts",
         "tsConfig": "apps/strategy-pattern/tsconfig.app.json",
         "assets": [
-          "apps/strategy-pattern/src/favicon.ico",
-          "apps/strategy-pattern/src/assets"
+          {
+            "glob": "**/*",
+            "input": "apps/strategy-pattern/public"
+          }
         ],
         "styles": ["apps/strategy-pattern/src/styles.css"],
         "scripts": []
@@ -38,22 +39,16 @@
           "outputHashing": "all"
         },
         "development": {
-          "buildOptimizer": false,
           "optimization": false,
-          "vendorChunk": true,
           "extractLicenses": false,
-          "sourceMap": true,
-          "namedChunks": true
+          "sourceMap": true
         }
       }
     },
     "serve": {
-      "executor": "@angular-devkit/build-angular:dev-server",
+      "executor": "@angular/build:dev-server",
       "defaultConfiguration": "development",
       "continuous": true,
-      "options": {
-        "buildTarget": "strategy-pattern:build:production"
-      },
       "configurations": {
         "production": {
           "buildTarget": "strategy-pattern:build:production"
@@ -67,18 +62,31 @@
       }
     },
     "extract-i18n": {
-      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "executor": "@angular/build:extract-i18n",
       "options": {
         "buildTarget": "strategy-pattern:build"
       }
     },
+    "serve-static": {
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
+      },
+      "dependsOn": ["build"],
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "strategy-pattern:build",
+        "staticFilePath": "dist/apps/strategy-pattern/browser",
+        "spa": true
+      }
+    },
     "test": {
-      "executor": "@angular-devkit/build-angular:karma",
+      "executor": "@angular/build:karma",
       "options": {
         "main": "apps/strategy-pattern/src/test.ts",
         "tsConfig": "apps/strategy-pattern/tsconfig.spec.json",
         "karmaConfig": "apps/strategy-pattern/karma.conf.js",
-        "polyfills": "apps/strategy-pattern/src/polyfills.ts",
+        "polyfills": ["zone.js"],
         "styles": [],
         "scripts": [],
         "assets": []
