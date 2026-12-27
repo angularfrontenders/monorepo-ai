@@ -6,15 +6,19 @@
   "prefix": "app",
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:browser",
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/literals",
-        "index": "apps/literals/src/index.html",
-        "main": "apps/literals/src/main.ts",
-        "polyfills": "apps/literals/src/polyfills.ts",
+        "browser": "apps/literals/src/main.ts",
         "tsConfig": "apps/literals/tsconfig.app.json",
-        "assets": ["apps/literals/src/favicon.ico", "apps/literals/src/assets"],
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/literals/public"
+          }
+        ],
         "styles": ["apps/literals/src/styles.css"],
         "scripts": []
       },
@@ -36,22 +40,16 @@
           "outputHashing": "all"
         },
         "development": {
-          "buildOptimizer": false,
           "optimization": false,
-          "vendorChunk": true,
           "extractLicenses": false,
-          "sourceMap": true,
-          "namedChunks": true
+          "sourceMap": true
         }
       }
     },
     "serve": {
-      "executor": "@angular-devkit/build-angular:dev-server",
+      "executor": "@angular/build:dev-server",
       "defaultConfiguration": "development",
       "continuous": true,
-      "options": {
-        "buildTarget": "literals:build:production"
-      },
       "configurations": {
         "production": {
           "buildTarget": "literals:build:production"
@@ -65,16 +63,16 @@
       }
     },
     "extract-i18n": {
-      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "executor": "@angular/build:extract-i18n",
       "options": {
         "buildTarget": "literals:build"
       }
     },
     "test": {
-      "executor": "@angular-devkit/build-angular:karma",
+      "executor": "@angular/build:karma",
       "options": {
         "main": "apps/literals/src/test.ts",
-        "polyfills": "apps/literals/src/polyfills.ts",
+        "polyfills": ["zone.js"],
         "tsConfig": "apps/literals/tsconfig.spec.json",
         "karmaConfig": "apps/literals/karma.conf.js",
         "styles": ["apps/literals/src/styles.css"],

@@ -1,14 +1,13 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CurrencyPipe, DatePipe, DecimalPipe } from '@angular/common';
-import { ResourcesModule } from '../resources/resources.module';
 
 import { TranslatePipe } from './translate.pipe';
 import * as strategies from './strategies/index';
 
 @NgModule({
     exports: [TranslatePipe],
-    imports: [CommonModule, ResourcesModule, TranslatePipe],
+    imports: [CommonModule, TranslatePipe],
     providers: [
         DatePipe,
         CurrencyPipe,
