@@ -65,8 +65,8 @@ export class CreateHeaderCommand {
             try {
                 const result: IResultCommand = await this._createHeaderCommandDataService.send(command);
                 this.applyChanges(result);
-            } catch (Error) {
-                console.log('Error');
+            } catch (error) {
+                console.log('Error', error);
             }
         }
     }

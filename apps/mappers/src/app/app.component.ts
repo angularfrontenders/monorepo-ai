@@ -59,7 +59,7 @@ export class AppComponent implements OnInit {
             .subscribe((value: IEntity) => this.entitiesFrom.push(value));
     }
 
-    public entityId(index: number, entity: IEntity): string {
+    public entityId(_index: number, entity: IEntity): string {
         return entity.id ?? '';
     }
 }

@@ -8,7 +8,6 @@ import { ModifyTotalAmountCommandDataService } from './modify-total-amount-comma
 
 // Interfaces
 import { ICommandService } from '../../../iCommandService';
-import { IResultCommand } from '../../../iResultCommand';
 import { IInvoice } from '../../../iInvoice';
 import { IModifyTotalAmountCommand } from './iModifyTotalAmountCommand';
 import { CommandName } from '../commands';
@@ -75,9 +74,9 @@ export class ModifyTotalAmountCommand {
             const command: IModifyTotalAmountCommand = this._modifyTotalAmountCommandBuilderService.build(this._model);
             // Send command
             try {
-                const result: IResultCommand = await this._modifyTotalAmountCommandDataService.send(command);
-            } catch (Error) {
-                console.log('Error');
+                await this._modifyTotalAmountCommandDataService.send(command);
+            } catch (error) {
+                console.log('Error', error);
             }
         }
     }

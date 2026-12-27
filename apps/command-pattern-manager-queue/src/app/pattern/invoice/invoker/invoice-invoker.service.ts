@@ -6,7 +6,6 @@ import { InvokerService } from '../../invoker/invoker.service';
 import { CommandName } from '../commands/commands';
 import { CommandManagerService } from '../command-manager/command-manager.service';
 import { Queue } from '../../../utilities/queue';
-import { IInvoice } from '../../iInvoice';
 import { ICommand } from '../../iCommand';
 
 @Injectable({

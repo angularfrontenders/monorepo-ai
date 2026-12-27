@@ -17,27 +17,22 @@ export class AppComponent {
     private _modelService = inject(ModelService);
     private _invoiceInvokerService = inject(InvoiceInvokerService);
 
-    title = 'Command pattern with manager and specific invoker with queue';
+    public title = 'Command pattern with manager and specific invoker with queue';
+    public invoice: IInvoice = this._modelService.create();
 
-    public invoice: IInvoice;
-
-    public constructor() {
-        this.invoice = this._modelService.create();
-    }
-
-    public async createInvoice($event: FocusEvent): Promise<void> {
+    public async createInvoice(_$event: MouseEvent): Promise<void> {
         if (this.invoice) {
             await this._invoiceInvokerService.invokeInvoiceCommand(CommandName.CreateHeader);
         }
     }
 
-    public async totalAmountBlur($event: FocusEvent): Promise<void> {
+    public async totalAmountBlur(_$event: FocusEvent): Promise<void> {
         if (this.invoice) {
             await this._invoiceInvokerService.invokeInvoiceCommand(CommandName.ModifyTotalAmount);
         }
     }
 
-    public async createModifyInvoice($event: FocusEvent): Promise<void> {
+    public async createModifyInvoice(_$event: MouseEvent): Promise<void> {
         if (this.invoice) {
             this.invoice.totalAmount = 99;
             await this._invoiceInvokerService.invokeInvoiceCommand(CommandName.CreateHeader);

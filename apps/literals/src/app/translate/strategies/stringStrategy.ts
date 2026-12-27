@@ -3,7 +3,7 @@ import { ITranslateStrategy } from './iTranslateStrategy';
 
 @Injectable()
 export class StringStrategy implements ITranslateStrategy {
-    public canApply(index: number, text: string, value: any): boolean {
+    public canApply(index: number, text: string, _value: any): boolean {
         const regString = this.getRegExp(index);
         return regString.test(text);
     }

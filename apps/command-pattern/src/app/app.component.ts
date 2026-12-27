@@ -19,15 +19,10 @@ export class AppComponent {
     private _invoiceInvokerService = inject(InvoiceInvokerService);
     private _modifyTotalAmountCommandService = inject(ModifyTotalAmountCommandService);
 
-    title = 'Command pattern';
+    public title = 'Command pattern';
+    public invoice: IInvoice = this._modelService.create();
 
-    public invoice: IInvoice;
-
-    public constructor() {
-        this.invoice = this._modelService.create();
-    }
-
-    public async totalAmountBlur($event: FocusEvent): Promise<void> {
+    public async totalAmountBlur(_$event: FocusEvent): Promise<void> {
         this._invoiceInvokerService.setCommand(this._modifyTotalAmountCommandService);
         await this._invoiceInvokerService.invoke();
     }

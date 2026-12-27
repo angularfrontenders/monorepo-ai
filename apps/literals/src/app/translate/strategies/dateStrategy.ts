@@ -12,7 +12,7 @@ interface IDateParameters {
 export class DateStrategy implements ITranslateStrategy {
     private _datePipe = inject(DatePipe);
 
-    public canApply(index: number, text: string, value: any): boolean {
+    public canApply(index: number, text: string, _value: any): boolean {
         const regDate = this.getRegExp(index);
         return regDate.test(text);
     }

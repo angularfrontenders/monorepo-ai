@@ -20,7 +20,7 @@ export class ModelService extends ModelTemplate<IInvoice> {
         return this._model;
     }
 
-    public override getChanges(model: IInvoice): IInvoice {
+    public override getChanges(_model: IInvoice): IInvoice {
         // TODO: Return changes between model and this._model
         return {} as IInvoice;
     }
@@ -34,6 +34,6 @@ export class ModelService extends ModelTemplate<IInvoice> {
             // check anyChanges
         }
         // For example purposes send always true
-        return true;
+        return !!changes;
     }
 }

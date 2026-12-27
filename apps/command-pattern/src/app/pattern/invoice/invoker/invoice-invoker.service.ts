@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 
 import { IInvokerService } from '../../iInvokerService';
 import { ICommandService } from '../../iCommandService';
+import { IResultCommand } from '../../iResultCommand';
 
 @Injectable({
     providedIn: 'root'
@@ -13,7 +14,7 @@ export class InvoiceInvokerService implements IInvokerService {
         this._command = command;
     }
 
-    public async invoke(): Promise<void> {
+    public async invoke(): Promise<IResultCommand | undefined> | never {
         if (this.isCommand(this._command)) {
             return await this._command.execute();
         } else {

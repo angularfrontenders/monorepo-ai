@@ -11,7 +11,7 @@ export class ContextService {
             .filter((strategy: strategies.IStrategy) => {
                 return strategy.canApply(value);
             })
-            .sort((strategyA: strategies.IStrategy, strategyB: strategies.IStrategy) => {
+            .sort((strategyA: strategies.IStrategy, _strategyB: strategies.IStrategy) => {
                 return strategyA.order(value);
             });
 

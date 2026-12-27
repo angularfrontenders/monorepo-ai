@@ -23,7 +23,8 @@ export class CreateHeaderCommandService implements ICommandService {
 
     public getCommandName = () => CommandName.CreateHeader;
 
-    public async execute(): Promise<void> {
+    public async execute(): Promise<IResultCommand | undefined> {
+        let result: IResultCommand | undefined = undefined;
         // Get model
         const invoice: IInvoice = this._modelService.getModel();
 
@@ -33,10 +34,11 @@ export class CreateHeaderCommandService implements ICommandService {
             const command: ICreateHeaderCommand = this._createHeaderCommandBuilderService.build(invoice);
             // Send command
             try {
-                const result: IResultCommand = await this._createHeaderCommandDataService.send(command);
-            } catch (Error) {
-                console.log('Error');
+                result = await this._createHeaderCommandDataService.send(command);
+            } catch (error) {
+                console.log('Error', error);
             }
         }
+        return result;
     }
 }

@@ -46,7 +46,15 @@ export default [
       rules: {
         ...config.rules,
         'no-extra-semi': 'off',
-        '@angular-eslint/prefer-on-push-component-change-detection': 'warn'
+        'no-unused-vars': 'off',
+        '@typescript-eslint/no-unused-vars': [
+          'error',
+          {
+            argsIgnorePattern: '^_',
+            varsIgnorePattern: '^_',
+            caughtErrorsIgnorePattern: '^_'
+          }
+        ]
       }
     })),
   ...nx.configs['flat/typescript'],

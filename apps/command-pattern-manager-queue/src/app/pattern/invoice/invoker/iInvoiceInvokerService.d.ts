@@ -1,4 +1,3 @@
-import { IInvoice } from '../../iInvoice';
 import { IInvokerService } from '../../iInvokerService';
 import { CommandName } from '../commands/commands';
 
