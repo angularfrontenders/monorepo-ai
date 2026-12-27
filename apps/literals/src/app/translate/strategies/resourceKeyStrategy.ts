@@ -6,7 +6,7 @@ import { ResourcesService, ITextResource } from '../../resources/resources.servi
 export class ResourceKeyStrategy implements ITranslateStrategy {
     private _resourcesService = inject(ResourcesService);
 
-    public canApply(index: number, text: string, value: any): boolean {
+    public canApply(index: number, text: string, _value: any): boolean {
         const regKey = this.getRegExp(index);
         return regKey.test(text);
     }

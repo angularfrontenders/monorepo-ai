@@ -14,7 +14,7 @@ export class HumidStrategy extends StrategyTemplate implements IStrategy {
         return value.humidity > 0.5 && value.humidity <= 0.8;
     }
 
-    public apply(value: IConfiguration): void {
+    public apply(_value: IConfiguration): void {
         this.irrigate(5);
     }
 }

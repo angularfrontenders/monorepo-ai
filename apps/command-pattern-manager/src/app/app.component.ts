@@ -7,6 +7,7 @@ import { InvoiceInvokerService } from './pattern/invoice/invoker/invoice-invoker
 import { CommandName } from './pattern/invoice/commands/commands';
 // Interfaces
 import { IInvoice } from './pattern/iInvoice';
+import { IResultCommand } from './pattern/iResultCommand';
 
 @Component({
     selector: 'app-root',
@@ -17,15 +18,11 @@ export class AppComponent {
     private _modelService = inject(ModelService);
     private _invoiceInvokerService = inject(InvoiceInvokerService);
 
-    title = 'Command pattern with manager and specific invoker';
+    public title = 'Command pattern with manager and specific invoker';
+    public invoice: IInvoice = this._modelService.create();
 
-    public invoice: IInvoice;
-
-    public constructor() {
-        this.invoice = this._modelService.create();
-    }
-
-    public async totalAmountBlur($event: FocusEvent): Promise<void> {
-        await this._invoiceInvokerService.invokeInvoiceCommand(CommandName.ModifyTotalAmount);
+    public async totalAmountBlur(_$event: FocusEvent): Promise<IResultCommand | undefined> | never {
+        const result = await this._invoiceInvokerService.invokeInvoiceCommand(CommandName.ModifyTotalAmount);
+        return result;
     }
 }

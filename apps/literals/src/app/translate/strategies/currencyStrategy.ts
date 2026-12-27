@@ -6,7 +6,7 @@ import { CurrencyPipe } from '@angular/common';
 export class CurrencyStrategy implements ITranslateStrategy {
     private _currencyPipe = inject(CurrencyPipe);
 
-    public canApply(index: number, text: string, value: any): boolean {
+    public canApply(index: number, text: string, _value: any): boolean {
         const regCurrency = this.getRegExp(index);
         return regCurrency.test(text);
     }

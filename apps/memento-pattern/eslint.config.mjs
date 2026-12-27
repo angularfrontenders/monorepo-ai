@@ -22,9 +22,7 @@ export default [
           prefix: 'app',
           style: 'kebab-case'
         }
-      ],
-      '@angular-eslint/prefer-standalone': 'off',
-      '@angular-eslint/prefer-on-push-component-change-detection': 'warn'
+      ]
     }
   },
   ...nx.configs['flat/angular-template']

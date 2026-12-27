@@ -11,11 +11,11 @@ import { IPerson } from './pattern/entities/iPerson';
 export class AppComponent implements OnInit {
     private _personModelService = inject(PersonModelService);
 
-    title = 'Memento pattern';
+    public title = 'Memento pattern';
 
-    originalModel!: string;
-    modifiedModel!: string;
-    restoredModel!: string;
+    public originalModel!: string;
+    public modifiedModel!: string;
+    public restoredModel!: string;
 
     public ngOnInit(): void {
         //Create new person

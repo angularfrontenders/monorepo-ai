@@ -45,11 +45,11 @@ export abstract class ModelTemplate<T> extends MementoTemplate<T> implements IMo
         this._model = this.getMemento();
     }
 
-    public getChanges(model: T): T {
+    public getChanges(_model: T): T {
         return {} as T;
     }
 
-    public hasChanges(model: T, field?: string): boolean {
+    public hasChanges(_model: T, _field?: string): boolean {
         return false;
     }
 

@@ -1,5 +1,3 @@
-import { dirname } from 'path';
-import { fileURLToPath } from 'url';
 import baseConfig from '../../eslint.config.mjs';
 import nx from '@nx/eslint-plugin';
 
@@ -25,8 +23,15 @@ export default [
           style: 'kebab-case'
         }
       ],
-      '@angular-eslint/prefer-standalone': 'off',
-      '@angular-eslint/prefer-on-push-component-change-detection': 'warn'
+      'no-unused-vars': 'off',
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          caughtErrorsIgnorePattern: '^_'
+        }
+      ]
     }
   },
   ...nx.configs['flat/angular-template']

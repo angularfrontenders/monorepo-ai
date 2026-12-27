@@ -6,7 +6,7 @@ import { DecimalPipe } from '@angular/common';
 export class NumberStrategy implements ITranslateStrategy {
     private _decimalPipe = inject(DecimalPipe);
 
-    public canApply(index: number, text: string, value: any): boolean {
+    public canApply(index: number, text: string, _value: any): boolean {
         const regNumber = this.getRegExp(index);
         return regNumber.test(text);
     }

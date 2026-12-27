@@ -21,7 +21,8 @@ export class ModifyTotalAmountCommandService implements ICommandService {
     private _modifyTotalAmountCommandBuilderService = inject(ModifyTotalAmountCommandBuilderService);
     private _modifyTotalAmountCommandDataService = inject(ModifyTotalAmountCommandDataService);
 
-    public async execute(): Promise<void> {
+    public async execute(): Promise<IResultCommand | undefined> {
+        let result: IResultCommand | undefined = undefined;
         // Get model
         const invoice: IInvoice = this._modelService.getModel();
         // Validate model
@@ -30,10 +31,11 @@ export class ModifyTotalAmountCommandService implements ICommandService {
             const command: IModifyTotalAmountCommand = this._modifyTotalAmountCommandBuilderService.build(invoice);
             // Send command
             try {
-                const result: IResultCommand = await this._modifyTotalAmountCommandDataService.send(command);
-            } catch (Error) {
-                console.log('Error');
+                result = await this._modifyTotalAmountCommandDataService.send(command);
+            } catch (error) {
+                console.log('Error', error);
             }
         }
+        return result;
     }
 }
