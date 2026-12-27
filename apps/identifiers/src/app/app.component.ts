@@ -9,5 +9,5 @@ import { Case3OuterComponent } from './case3-outer/case3-outer.component';
     imports: [Case1OuterComponent, Case2OuterComponent, Case3OuterComponent]
 })
 export class AppComponent {
-    title = 'identifiers';
+    public title = 'identifiers';
 }

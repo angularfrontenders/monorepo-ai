@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { ContextService } from './pattern/context.service';
@@ -16,22 +16,19 @@ interface IClimateZone {
     styleUrls: ['./app.component.css'],
     imports: [FormsModule]
 })
-export class AppComponent implements OnInit {
+export class AppComponent {
     private _contextService = inject(ContextService);
 
-    title = 'Strategy pattern';
-    configuration: IConfiguration = {
+    public title = 'Strategy pattern';
+    public configuration: IConfiguration = {
         humidity: 0,
         zone: ClimateZone.Dry
     };
-    zones = Array<IClimateZone>();
-
-    ngOnInit(): void {
-        this.zones = Array<IClimateZone>();
-        this.zones.push({ id: ClimateZone.Dry, name: 'dry' });
-        this.zones.push({ id: ClimateZone.SubHumid, name: 'sub-humid' });
-        this.zones.push({ id: ClimateZone.Humid, name: 'humid' });
-    }
+    public zones: Array<IClimateZone> = [
+        { id: ClimateZone.Dry, name: 'dry' },
+        { id: ClimateZone.SubHumid, name: 'sub-humid' },
+        { id: ClimateZone.Humid, name: 'humid' }
+    ];
 
     public click(): void {
         this._contextService.applyStrategy(this.configuration);

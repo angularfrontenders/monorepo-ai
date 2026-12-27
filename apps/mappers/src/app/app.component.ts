@@ -16,14 +16,14 @@ import { IEntity } from './mapper/iEntity';
 export class AppComponent implements OnInit {
     private _entityMapperService = inject(EntityMapperService);
 
-    title = 'mappers';
-    readEntities!: Array<IReadEntity>;
-    entity!: IEntity;
-    entities!: Array<IEntity>;
-    entitiesOf$!: Observable<Array<IEntity>>;
-    entitiesFrom: Array<IEntity> = [];
+    public title = 'mappers';
+    public readEntities!: Array<IReadEntity>;
+    public entity!: IEntity;
+    public entities!: Array<IEntity>;
+    public entitiesOf$!: Observable<Array<IEntity>>;
+    public entitiesFrom: Array<IEntity> = [];
 
-    ngOnInit(): void {
+    public ngOnInit(): void {
         // Map entity
         this.readEntities = [
             {
