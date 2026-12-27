@@ -88,7 +88,7 @@
         "polyfills": ["zone.js"],
         "styles": [],
         "scripts": [],
-        "assets": ["apps/builder-pattern/src/assets"]
+        "assets": ["apps/builder-pattern/public/assets"]
       }
     }
   }

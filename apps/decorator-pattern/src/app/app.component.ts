@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 
 import { SubscriberTemplate } from './pattern/subscriberTemplate';
-import { VipSubscriber } from './pattern/subscribers/VipSubscriber';
+import { VipSubscriber } from './pattern/subscribers/vipSubscriber';
 import { LaundryComplement } from './pattern/complements/laundryComplement';
 import { BigTowelComplement } from './pattern/complements/bigTowelComplement';
 

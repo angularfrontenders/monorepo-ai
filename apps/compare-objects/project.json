@@ -16,7 +16,7 @@
         "assets": [
           {
             "glob": "**/*",
-            "input": "apps/command-pattern/public"
+            "input": "apps/compare-objects/public"
           }
         ],
         "styles": ["apps/compare-objects/src/styles.css"],
@@ -89,7 +89,7 @@
         "polyfills": ["zone.js"],
         "styles": [],
         "scripts": [],
-        "assets": ["apps/compare-objects/src/assets"]
+        "assets": ["apps/compare-objects/public/assets"]
       }
     }
   }
