@@ -14,7 +14,6 @@ export default [
   ...nx.configs['flat/base'],
   {
     files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx'],
-    ignores: ['**/karma.conf.js'],
     rules: {
       '@nx/enforce-module-boundaries': [
         'error',
@@ -107,6 +106,6 @@ export default [
       }
     })),
   {
-    ignores: ['karma.conf.js', 'dist', '**/vitest.config.*.timestamp*']
+    ignores: ['dist', '**/vitest.config.*.timestamp*']
   }
 ];

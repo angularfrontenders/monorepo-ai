@@ -2,7 +2,7 @@
   "name": "@af/buttons",
   "version": "0.0.1",
   "peerDependencies": {
-    "@angular/core": "22.1.8",
+    "@angular/core": "~22.3.0",
     "@af/utils": "^0.0.1"
   },
   "sideEffects": false

@@ -7,12 +7,12 @@ const meta: Meta<TextButtonComponent> = {
     title: 'Componentes/Botones',
     tags: ['autodocs'],
     parameters: {
-        componentSubtitle: 'Componente para iniciar una acción',
         docs: {
             description: {
                 component:
                     'Botón rectangular que contiene un texto indicando la acción. Además puede visualizarse de dos maneras para indicar su propósito: primario o secundario.'
-            }
+            },
+            subtitle: 'Componente para iniciar una acción'
         }
     },
     decorators: [
