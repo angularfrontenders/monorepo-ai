@@ -10,10 +10,14 @@
       "outputs": ["{projectRoot}/coverage"],
       "inputs": ["default", "^default", "{workspaceRoot}/karma.conf.js"],
       "options": {
-        "watch": false,
-        "browsers": "ChromeHeadless"
+        "watch": false
       },
       "cache": true
+    },
+    "@angular/build:karma": {
+      "options": {
+        "browsers": "ChromeHeadless"
+      }
     },
     "lint": {
       "dependsOn": ["^lint"],
@@ -130,6 +134,14 @@
       "options": {
         "cwd": "workspaceRoot",
         "targetName": "lint"
+      }
+    },
+    {
+      "plugin": "@nx/vitest",
+      "options": {
+        "testTargetName": "test",
+        "ciTargetName": "test-ci",
+        "testMode": "watch"
       }
     }
   ]

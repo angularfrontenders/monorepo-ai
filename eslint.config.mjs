@@ -107,6 +107,6 @@ export default [
       }
     })),
   {
-    ignores: ['karma.conf.js', 'dist']
+    ignores: ['karma.conf.js', 'dist', '**/vitest.config.*.timestamp*']
   }
 ];
