@@ -69,16 +69,7 @@
       }
     },
     "test": {
-      "executor": "@angular/build:karma",
-      "options": {
-        "main": "apps/literals/src/test.ts",
-        "polyfills": ["zone.js"],
-        "tsConfig": "apps/literals/tsconfig.spec.json",
-        "karmaConfig": "apps/literals/karma.conf.js",
-        "styles": ["apps/literals/src/styles.css"],
-        "scripts": [],
-        "assets": []
-      }
+      "executor": "@angular/build:unit-test"
     }
   }
 }

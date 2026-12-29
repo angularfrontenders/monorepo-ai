@@ -1,4 +1,4 @@
-import { TestBed, waitForAsync } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 
 import { AppComponent } from './app.component';
 import { PersonModelService } from './pattern/services/personModel.service';
@@ -26,12 +26,12 @@ class MockPersonModelService {
 }
 
 describe('AppComponent', () => {
-    beforeEach(waitForAsync(() => {
+    beforeEach(() => {
         TestBed.configureTestingModule({
             imports: [AppComponent],
             providers: [{ provide: PersonModelService, useValue: new MockPersonModelService() }]
         }).compileComponents();
-    }));
+    });
 
     it('should create the app', () => {
         const fixture = TestBed.createComponent(AppComponent);

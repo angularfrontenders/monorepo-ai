@@ -2,12 +2,10 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "../../dist/out-tsc",
-    "types": ["jasmine", "node"],
+    "types": ["vitest/globals", "node"],
     "target": "ES2022",
-    "useDefineForClassFields": false,
     "moduleResolution": "bundler",
     "isolatedModules": true
   },
-  "files": ["src/test.ts"],
-  "include": ["**/*.spec.ts", "**/*.test.ts", "**/*.d.ts"]
+  "include": ["**/*.spec.ts", "**/*.d.ts"]
 }

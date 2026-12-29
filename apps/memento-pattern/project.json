@@ -81,16 +81,7 @@
       }
     },
     "test": {
-      "executor": "@angular/build:karma",
-      "options": {
-        "main": "apps/memento-pattern/src/test.ts",
-        "tsConfig": "apps/memento-pattern/tsconfig.spec.json",
-        "karmaConfig": "apps/memento-pattern/karma.conf.js",
-        "polyfills": ["zone.js"],
-        "styles": [],
-        "scripts": [],
-        "assets": []
-      }
+      "executor": "@angular/build:unit-test"
     }
   }
 }

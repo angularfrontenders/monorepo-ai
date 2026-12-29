@@ -17,12 +17,12 @@ describe('ComparerService', () => {
     it('are equal objects', () => {
         const A: any = { id: 1 };
         const B: any = { id: 1 };
-        expect(service.equals(A, B)).toBeTrue();
+        expect(service.equals(A, B)).toBe(true);
     });
 
     it('are different objects', () => {
         const A: any = { id: 1 };
         const B: any = { id: 2 };
-        expect(service.equals(A, B)).toBeFalse();
+        expect(service.equals(A, B)).toBe(false);
     });
 });
