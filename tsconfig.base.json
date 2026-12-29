@@ -16,7 +16,6 @@
     "moduleResolution": "node",
     "experimentalDecorators": true,
     "target": "es2020",
-    "typeRoots": ["./node_modules/@types", "./node_modules"],
     "lib": ["es2018", "dom"],
     "paths": {
       "@af/buttons": ["./libs/buttons/src/index.ts"],
@@ -27,8 +26,7 @@
     "rootDir": ".",
     "skipLibCheck": true,
     "strict": false,
-    "noUncheckedSideEffectImports": false,
-    "types": ["*"]
+    "noUncheckedSideEffectImports": false
   },
   "exclude": ["./node_modules", "./tmp"]
 }
