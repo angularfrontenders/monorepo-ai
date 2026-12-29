@@ -1,10 +1,10 @@
-import { TestBed, waitForAsync } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { ModelService } from './pattern/invoice/services/model.service';
 import { InvoiceInvokerService } from './pattern/invoice/invoker/invoice-invoker.service';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
-    beforeEach(waitForAsync(() => {
+    beforeEach(() => {
         TestBed.configureTestingModule({
             imports: [AppComponent],
             providers: [
@@ -12,7 +12,7 @@ describe('AppComponent', () => {
                 { provide: InvoiceInvokerService, useValue: {} }
             ]
         }).compileComponents();
-    }));
+    });
 
     it('should create the app', () => {
         const fixture = TestBed.createComponent(AppComponent);

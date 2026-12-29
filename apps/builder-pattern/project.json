@@ -78,6 +78,9 @@
         "staticFilePath": "dist/apps/builder-pattern/browser",
         "spa": true
       }
+    },
+    "test": {
+      "executor": "@angular/build:unit-test"
     }
   }
 }

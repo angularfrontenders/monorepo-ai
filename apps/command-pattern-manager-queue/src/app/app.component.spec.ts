@@ -1,12 +1,12 @@
 import { FormsModule } from '@angular/forms';
-import { TestBed, waitForAsync } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 
 import { AppComponent } from './app.component';
 import { ModelService } from './pattern/invoice/services/model.service';
 import { InvoiceInvokerService } from './pattern/invoice/invoker/invoice-invoker.service';
 
 describe('AppComponent', () => {
-    beforeEach(waitForAsync(() => {
+    beforeEach(() => {
         TestBed.configureTestingModule({
             imports: [FormsModule, AppComponent],
             providers: [
@@ -14,7 +14,7 @@ describe('AppComponent', () => {
                 { provide: InvoiceInvokerService, useValue: {} }
             ]
         }).compileComponents();
-    }));
+    });
 
     it('should create the app', () => {
         const fixture = TestBed.createComponent(AppComponent);

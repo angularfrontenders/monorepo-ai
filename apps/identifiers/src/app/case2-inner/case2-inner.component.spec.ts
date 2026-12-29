@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { Case2InnerComponent } from './case2-inner.component';
 
@@ -6,11 +6,11 @@ describe('Case2InnerComponent', () => {
     let component: Case2InnerComponent;
     let fixture: ComponentFixture<Case2InnerComponent>;
 
-    beforeEach(waitForAsync(() => {
+    beforeEach(() => {
         TestBed.configureTestingModule({
             imports: [Case2InnerComponent]
         }).compileComponents();
-    }));
+    });
 
     beforeEach(() => {
         fixture = TestBed.createComponent(Case2InnerComponent);

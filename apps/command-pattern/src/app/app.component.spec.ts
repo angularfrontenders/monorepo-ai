@@ -1,11 +1,11 @@
-import { TestBed, waitForAsync } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
 import { ModelService } from './pattern/invoice/services/model.service';
 import { InvoiceInvokerService } from './pattern/invoice/invoker/invoice-invoker.service';
 import { ModifyTotalAmountCommandService } from './pattern/invoice/commands/modify-total-amount/modify-total-amount-command.service';
 
 describe('AppComponent', () => {
-    beforeEach(waitForAsync(() => {
+    beforeEach(() => {
         TestBed.configureTestingModule({
             imports: [AppComponent],
             providers: [
@@ -14,7 +14,7 @@ describe('AppComponent', () => {
                 { provide: ModifyTotalAmountCommandService, useValue: {} }
             ]
         }).compileComponents();
-    }));
+    });
 
     it('should create the app', () => {
         const fixture = TestBed.createComponent(AppComponent);
