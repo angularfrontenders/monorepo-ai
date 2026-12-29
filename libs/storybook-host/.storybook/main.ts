@@ -12,6 +12,12 @@ const config: StorybookConfig = {
     docs: {
         defaultName: 'Documentación'
     },
+    tags: {
+        hidden: {
+            hideFromSidebar: true,
+            hideFromFilterPanel: true
+        }
+    },
     staticDirs: [
         { from: '../src/assets/angular-frontenders-icon.svg', to: 'favicon.svg' },
         { from: '../src/assets', to: '/assets' },
@@ -27,7 +33,7 @@ export default config;
  * This function is used to resolve the absolute path of a package.
  * It is needed in projects that are set up within a monorepo.
  */
-function getAbsolutePath(value: string): any {
+function getAbsolutePath(value: string): string {
     return dirname(fileURLToPath(import.meta.resolve(`${value}/package.json`)));
 }
 
