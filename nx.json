@@ -8,16 +8,11 @@
     "test": {
       "dependsOn": ["^test"],
       "outputs": ["{projectRoot}/coverage"],
-      "inputs": ["default", "^default", "{workspaceRoot}/karma.conf.js"],
+      "inputs": ["default", "^default"],
       "options": {
         "watch": false
       },
       "cache": true
-    },
-    "@angular/build:karma": {
-      "options": {
-        "browsers": "ChromeHeadless"
-      }
     },
     "lint": {
       "dependsOn": ["^lint"],
