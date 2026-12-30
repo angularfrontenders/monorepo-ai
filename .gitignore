@@ -19,3 +19,6 @@ vitest.config.*.timestamp*
 .vitest
 
 *storybook.log
+
+# CodeGraph local index
+.codegraph/
