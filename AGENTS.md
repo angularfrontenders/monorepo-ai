@@ -21,3 +21,15 @@
 - The `nx-generate` skill handles generator discovery internally - don't call nx_docs just to look up generator syntax
 
 <!-- nx configuration end-->
+
+<!-- codegraph:start -->
+
+# Code Structure & Symbol Resolution (CodeGraph MCP)
+
+- **Workspace vs. Code Navigation**: Use `nx-workspace` and the Nx MCP server for project-level architecture (apps, libs, targets, dependencies), and use the **CodeGraph MCP tools** for granular, symbol-level code navigation.
+- **Impact Analysis**: Before modifying existing functions, classes, types, or shared library exports, query the CodeGraph MCP server to inspect symbol definitions, type signatures, and all downstream callers.
+- **Refactoring**: Prefer CodeGraph MCP AST-level reference lookups over plain text search (`grep`) when tracing usages or renaming symbols across the monorepo.
+- **Subagent Fallback**: If a subagent lacks direct access to MCP tools, run `npx codegraph explore` to inspect symbol relationships.
+- **Package Manager**: Always prefix workspace commands with `npm exec` or `npx` (e.g., `npm exec nx affected -t test,lint,build`).
+
+<!-- codegraph:end -->
