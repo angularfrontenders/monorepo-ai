@@ -1,8 +1,4 @@
 {
   "servers": {
-    "codegraph": {
-      "command": "npx",
-      "args": ["@colbymchenry/codegraph", "serve", "--mcp"]
-    }
   }
 }
