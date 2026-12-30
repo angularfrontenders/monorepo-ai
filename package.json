@@ -13,7 +13,9 @@
     "test:all": "npx nx run-many --target test --parallel --all --exclude=command-pattern-manager",
     "lint:all": "npx nx run-many --target lint --parallel --all",
     "storybook": "npx nx run storybook-host:storybook",
-    "prepare": "lefthook install"
+    "codegraph:init": "node -e \"if (!process.env.CI && !require('fs').existsSync('.codegraph')) require('child_process').execSync('npx codegraph init', { stdio: 'inherit' })\"",
+    "codegraph:sync": "npx codegraph sync",
+    "prepare": "lefthook install && npm run codegraph:init"
   },
   "keywords": [
     "monorepo",
@@ -56,6 +58,7 @@
     "@angular/cli": "~22.3.0",
     "@angular/compiler-cli": "~22.3.0",
     "@angular/language-service": "~22.3.0",
+    "@colbymchenry/codegraph": "^1.6.7",
     "@commitlint/cli": "^19.4.0",
     "@commitlint/config-conventional": "^19.2.2",
     "@commitlint/config-nx-scopes": "^19.3.1",
@@ -110,4 +113,3 @@
     "vitest": "^4.1.12"
   }
 }
-
