@@ -2,9 +2,10 @@
   "name": "@af/utils",
   "version": "0.0.1",
   "peerDependencies": {
-    "@angular/core": "~22.3.0",
-    "@nx/eslint-plugin": "24.2.1",
-    "jsonc-eslint-parser": "^2.1.0"
+    "@angular/core": "~22.3.0"
   },
-  "sideEffects": false
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  }
 }

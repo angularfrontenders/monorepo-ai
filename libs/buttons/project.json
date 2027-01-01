@@ -7,16 +7,18 @@
   "tags": ["ui"],
   "targets": {
     "build": {
-      "executor": "@nx/angular:package",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "executor": "@nx/angular:library",
+      "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
       "options": {
-        "project": "libs/buttons/ng-package.json",
-        "tsConfig": "libs/buttons/tsconfig.lib.json"
+        "tsConfig": "libs/buttons/tsconfig.lib.json",
+        "outputPath": "dist/libs/buttons",
+        "compilationMode": "full"
       },
       "configurations": {
         "production": {
-          "tsConfig": "libs/buttons/tsconfig.lib.prod.json"
+          "tsConfig": "libs/buttons/tsconfig.lib.prod.json",
+          "compilationMode": "partial"
         },
         "development": {}
       }

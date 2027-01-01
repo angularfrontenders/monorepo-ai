@@ -33,12 +33,12 @@
         "{projectRoot}/tsconfig.storybook.json"
       ]
     },
-    "@nx/angular:package": {
+    "@angular/build:application": {
       "cache": true,
       "dependsOn": ["^build"],
       "inputs": ["default", "^default"]
     },
-    "@angular/build:application": {
+    "@nx/angular:library": {
       "cache": true,
       "dependsOn": ["^build"],
       "inputs": ["default", "^default"]

@@ -101,7 +101,6 @@
     "jsdom": "^31.3.0",
     "jsonc-eslint-parser": "^2.1.0",
     "lefthook": "^2.3.3",
-    "ng-packagr": "~22.3.0",
     "nx": "24.2.1",
     "postcss": "^8.4.5",
     "postcss-url": "~10.1.3",

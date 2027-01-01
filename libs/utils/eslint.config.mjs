@@ -34,7 +34,8 @@ export default [
       '@nx/dependency-checks': [
         'error',
         {
-          ignoredDependencies: ['@storybook/angular']
+          ignoredDependencies: ['@storybook/angular'],
+          ignoredFiles: ['{projectRoot}/eslint.config.{js,cjs,mjs}']
         }
       ]
     },
